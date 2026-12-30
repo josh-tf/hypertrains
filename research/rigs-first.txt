@@ -1,0 +1,23 @@
+# name top pull brake wagons straight radius grade dockdiv load action
+vanilla-1km    0   1 1 4 1000 50 0 1 1
+vanilla-3km    0   1 1 4 3000 50 0 1 1
+v160           160 1.5 1.5 4 3000 50 0 1 1
+v200           200 2 2 4 3000 50 0 1 1
+v300           300 3 3 4 3000 50 0 1 1
+v450           450 5 5 4 3000 50 0 1 1
+v600           600 8 8 4 3000 50 0 1 1
+v900           900 14 14 4 3000 50 0 1 1
+v300-1km       300 3 3 4 1000 50 0 1 1
+v600-1km       600 8 8 4 1000 50 0 1 1
+v600-tight20   600 8 8 4 3000 20 0 1 1
+v300-long16    300 3 3 16 3000 50 0 1 1
+v600-long16    600 8 8 16 3000 50 0 1 1
+vanilla-hill20 0   1 1 4 3000 50 20 1 1
+v600-hill20    600 8 8 4 3000 50 20 1 1
+dock10         0   1 1 4 1000 50 0 10 1
+v600-dock27    600 8 8 4 1000 50 0 27 1
+act-turnback   0   1 1 4 1000 50 0 1 1 turnback
+act-late       0   1 1 4 1000 50 0 1 1 late
+act-redock     0   1 1 4 1000 50 0 1 1 redock
+act-off        0   1 1 4 1000 50 0 1 1 off
+act-hold       0   1 1 4 1000 50 0 1 1 hold

@@ -1,0 +1,502 @@
+# Hypertrains Italian translation.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: Hypertrains\n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: HypertrainsHologram.h
+msgctxt "Hypertrains,Busy"
+msgid "Stop the train first, away from its platforms"
+msgstr "Prima ferma il treno, lontano dalle sue piattaforme"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,ConfigDescription"
+msgid "Your own game's preferences; they change nothing for other players."
+msgstr "Le tue preferenze personali: non cambiano nulla per gli altri giocatori."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,ConfigName"
+msgid "Hypertrains"
+msgstr "Hypertrains"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,Console"
+msgid "Train Console"
+msgstr "Train Console"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,ConsoleInfo"
+msgid "Shows every train and route from wherever you put it: status, next stop, load and problems. Needs no power. Leaves room above for Hypermonitors' screens."
+msgstr "Mostra ogni treno e percorso ovunque la metti: stato, prossima fermata, carico e problemi. Non serve energia. Lascia spazio sopra per gli schermi di Hypermonitors."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,CostsEarly"
+msgid "Early game"
+msgstr "Inizio partita"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,CostsFree"
+msgid "Free"
+msgstr "Gratis"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,CostsName"
+msgid "Research and build costs"
+msgstr "Costi di ricerca e costruzione"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,CostsStandard"
+msgid "Standard"
+msgstr "Standard"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,CostsTip"
+msgid "What this mod's research and buildings cost in this save. Applies straight away.\n\nStandard: the normal costs.\n\nEarly game: parts you can make much sooner.\n\nFree: no parts needed. Research is still done in order.\n\nDismantling gives back what a building costs at the time, not what you paid."
+msgstr "Quanto costano le ricerche e gli edifici di questa mod in questo salvataggio. Ha effetto subito.\n\nStandard: i costi normali.\n\nInizio partita: parti che puoi produrre molto prima.\n\nGratis: nessuna parte richiesta. Le ricerche vanno comunque fatte in ordine.\n\nSmantellando un edificio ricevi quanto costa in quel momento, non quanto hai pagato."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,FluidPlatform"
+msgid "Hyper Fluid Freight Platform Mk.{0}"
+msgstr "Hyper Fluid Freight Platform Mk.{0}"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,FluidPlatformFlux"
+msgid "Hyper Fluid Freight Platform Flux"
+msgstr "Hyper Fluid Freight Platform Flux"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,FluidPlatformInfo"
+msgid "Stores {0} m³ of fluid and loads or unloads a freight car in {1} seconds. Works with any station, or build it over another fluid freight platform."
+msgstr "Conserva {0} m³ di fluido e carica o scarica un vagone merci in {1} secondi. Funziona con qualsiasi stazione, oppure costruiscila sopra un'altra piattaforma merci liquide."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,FreightCar"
+msgid "Hyper Freight Car Mk.{0}"
+msgstr "Hyper Freight Car Mk.{0}"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,FreightCarFlux"
+msgid "Hyper Freight Car Flux"
+msgstr "Hyper Freight Car Flux"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,FreightCarInfo"
+msgid "Carries {0} stacks or {1} m³ of fluid at up to {2} km/h. Couples to any vehicle, or build it over another freight car."
+msgstr "Trasporta {0} pile o {1} m³ di fluido fino a {2} km/h. Si aggancia a qualsiasi veicolo, oppure costruiscilo sopra un altro vagone merci."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,GhostName"
+msgid "No train collisions"
+msgstr "Nessuna collisione tra treni"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,GhostTip"
+msgid "Trains pass through each other instead of derailing, vanilla ones too. Applies straight away.\n\nOff: they collide, as in the game."
+msgstr "I treni si attraversano invece di deragliare, anche quelli normali. Si applica subito.\n\nDisattivato: si scontrano, come nel gioco."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,HyperTab"
+msgid "Hyper"
+msgstr "Hyper"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,HyperTabName"
+msgid "Show in the Hyper build menu tab"
+msgstr "Mostra nella scheda Hyper del menu di costruzione"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,HyperTabTip"
+msgid "Off: trains and stations sit beside the game's own.\n\nOn: they move to their own Hyper tab, which the other Hyper mods share when installed."
+msgstr "Disattivato: treni e stazioni stanno accanto a quelli del gioco.\n\nAttivato: passano nella loro scheda Hyper, condivisa con le altre mod Hyper installate."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,Locomotive"
+msgid "Hyper Locomotive Mk.{0}"
+msgstr "Hyper Locomotive Mk.{0}"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,LocomotiveFlux"
+msgid "Hyper Locomotive Flux"
+msgstr "Hyper Locomotive Flux"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,LocomotiveInfo"
+msgid "Up to {0} km/h, with {1} times the pull and {2} times the brakes of the vanilla locomotive. The slowest vehicle sets the train's top speed. Goes on any track, or build it over another locomotive."
+msgstr "Fino a {0} km/h, con {1} volte la trazione e {2} volte la frenata della locomotiva normale. Il veicolo più lento determina la velocità massima del treno. Va su qualsiasi rotaia, oppure costruiscila sopra un'altra locomotiva."
+
+#: HypertrainsRoutes.cpp
+msgctxt "Hypertrains,MonitorDocked"
+msgid "{0} docked"
+msgstr "{0} in stazione"
+
+#: HypertrainsRoutes.cpp
+msgctxt "Hypertrains,MonitorLoad"
+msgid "{0} waiting for a load"
+msgstr "{0} attende un carico"
+
+#: HypertrainsRoutes.cpp
+msgctxt "Hypertrains,MonitorStock"
+msgid "{0} waiting, all stops stocked"
+msgstr "{0} attende, tutte le fermate rifornite"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,Off"
+msgid "Off"
+msgstr "Mai"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,On"
+msgid "On"
+msgstr "Attivato"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,Platform"
+msgid "Hyper Freight Platform Mk.{0}"
+msgstr "Hyper Freight Platform Mk.{0}"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,PlatformFlux"
+msgid "Hyper Freight Platform Flux"
+msgstr "Hyper Freight Platform Flux"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,PlatformInfo"
+msgid "Stores {0} stacks and loads or unloads a freight car in {1} seconds. Works with any station, or build it over another freight platform."
+msgstr "Conserva {0} pile e carica o scarica un vagone merci in {1} secondi. Funziona con qualsiasi stazione, oppure costruiscila sopra un'altra piattaforma merci."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,PowerName"
+msgid "Power use (%)"
+msgstr "Consumo di energia (%)"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,PowerTip"
+msgid "How much power this mod's trains, stations and platforms draw in this save, against their normal figures. Applies straight away, to every player.\n\nAt 0% they draw next to nothing, but still need a power line."
+msgstr "Quanta energia consumano i treni, le stazioni e le piattaforme di questa mod in questo salvataggio, rispetto ai valori normali. Si applica subito, a tutti i giocatori.\n\nAllo 0% non consumano quasi nulla, ma serve comunque una linea elettrica."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,Research"
+msgid "Hypertrains Mk.{0}"
+msgstr "Hypertrains Mk.{0}"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,ResearchFlux"
+msgid "Hypertrains Flux"
+msgstr "Hypertrains Flux"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,ResearchInfo"
+msgid "Unlocks a locomotive, a freight car, both freight platforms and a train station: {0} stacks a freight car at up to {1} km/h."
+msgstr "Sblocca una locomotiva, un vagone merci, entrambe le piattaforme merci e una stazione ferroviaria: {0} pile per vagone fino a {1} km/h."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,ResearchTree"
+msgid "Hypertrains"
+msgstr "Hypertrains"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,ResearchTreeInfo"
+msgid "Faster trains that carry more, and routes that send them where they are needed."
+msgstr "Treni più veloci che trasportano di più, e percorsi che li mandano dove servono."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,Section"
+msgid "Hypertrains"
+msgstr "Hypertrains"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,SectionStations"
+msgid "Hyper Train Stations"
+msgstr "Hyper Train Stations"
+
+#: Hypertrains.h
+msgctxt "Hypertrains,SettingsCategory"
+msgid "Hypertrains"
+msgstr "Hypertrains"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,Station"
+msgid "Hyper Train Station Mk.{0}"
+msgstr "Hyper Train Station Mk.{0}"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,StationFlux"
+msgid "Hyper Train Station Flux"
+msgstr "Hyper Train Station Flux"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,StationInfo"
+msgid "Use it to make routes that several trains can share, with stock targets and a load to wait for. Vanilla trains and stations can be on them too. Goes where a vanilla station goes, or build it over one."
+msgstr "Usala per creare percorsi che più treni possono condividere, con scorte obiettivo e un carico da attendere. Possono farne parte anche treni e stazioni normali. Va dove va una stazione normale, oppure costruiscila sopra una."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusByPlayer"
+msgid "Driven by a player"
+msgstr "Guidato da un giocatore"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusDerailed"
+msgid "Derailed"
+msgstr "Deragliato"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusDocked"
+msgid "At a station"
+msgstr "In stazione"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusDriving"
+msgid "Under way"
+msgstr "In viaggio"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusLongWait"
+msgid "Long wait at a signal"
+msgstr "Lunga attesa a un segnale"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusNoPath"
+msgid "No path to its next stop"
+msgstr "Nessuna via per la prossima fermata"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusNoPower"
+msgid "No power"
+msgstr "Senza energia"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusNoStops"
+msgid "No stops to go to"
+msgstr "Nessuna fermata da raggiungere"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusParked"
+msgid "Parked, autopilot off"
+msgstr "Parcheggiato, pilota automatico spento"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusWaitLoad"
+msgid "Waiting for a load"
+msgstr "In attesa di un carico"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusWaitStock"
+msgid "Waiting: every stop has enough"
+msgstr "In attesa: ogni fermata ha abbastanza"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiAdd"
+msgid "Add"
+msgstr "Aggiungi"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiClose"
+msgid "Close"
+msgstr "Chiudi"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiCopy"
+msgid "Copy"
+msgstr "Copia"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiDelete"
+msgid "Delete this route"
+msgstr "Elimina questo percorso"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiDirty"
+msgid "Changes are not saved yet"
+msgstr "Modifiche non ancora salvate"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiDrop"
+msgid "This route has changes that are not saved. Click again to drop them."
+msgstr "Questo percorso ha modifiche non salvate. Fai di nuovo clic per scartarle."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiHeadLoad"
+msgid "LOAD"
+msgstr "CARICO"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiHeadRoute"
+msgid "ROUTE"
+msgstr "PERCORSO"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiHeadStatus"
+msgid "STATUS"
+msgstr "STATO"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiHeadStop"
+msgid "STOP"
+msgstr "FERMATA"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiHeadTrain"
+msgid "TRAIN"
+msgstr "TRENO"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiHint"
+msgid "A stop is skipped once its unloading platforms hold the items to keep (m³ for fluids), counting what trains are bringing. Docking rules and filters: in the station menu's timetable."
+msgstr "Una fermata viene saltata quando le sue piattaforme di scarico contengono gli oggetti da mantenere (m³ per i fluidi), contando ciò che i treni stanno portando. Regole di sosta e filtri: nell'orario del menu della stazione."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiKeepAny"
+msgid "No limit"
+msgstr "Nessun limite"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiKeys"
+msgid "{0} or Esc closes this window"
+msgstr "{0} o Esc chiude questa finestra"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLoad"
+msgid "WAIT FOR A LOAD OF (%)"
+msgstr "ATTENDI UN CARICO DEL (%)"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLoadAny"
+msgid "Any"
+msgstr "Qualsiasi"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLowest"
+msgid "Lowest stock"
+msgstr "Scorte più basse"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiName"
+msgid "NAME"
+msgstr "NOME"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiNewRoute"
+msgid "New route"
+msgstr "Nuovo percorso"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiNoRoutes"
+msgid "None yet."
+msgstr "Ancora nessuno."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiNoStations"
+msgid "No stations found."
+msgstr "Nessuna stazione trovata."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiNoStops"
+msgid "None yet. Add stations from the list on the right."
+msgstr "Ancora nessuna. Aggiungi stazioni dall'elenco a destra."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiNoTrains"
+msgid "No trains yet."
+msgstr "Ancora nessun treno."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiOrder"
+msgid "NEXT STOP"
+msgstr "PROSSIMA FERMATA"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiOwnTimetable"
+msgid "Its own timetable"
+msgstr "Il suo orario"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiRemove"
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiRoutes"
+msgid "Routes"
+msgstr "Percorsi"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiRoutesCaption"
+msgid "ROUTES"
+msgstr "PERCORSI"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiSave"
+msgid "Save"
+msgstr "Salva"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiSearch"
+msgid "Search"
+msgstr "Cerca"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiStationMenu"
+msgid "Station menu"
+msgstr "Menu della stazione"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiStations"
+msgid "STATIONS"
+msgstr "STAZIONI"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiStop"
+msgid "{0}. {1}"
+msgstr "{0}. {1}"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiStops"
+msgid "STOPS, AND THE ITEMS TO KEEP AT EACH"
+msgstr "FERMATE E SCORTE DA MANTENERE IN OGNUNA"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiTrains"
+msgid "Trains"
+msgstr "Treni"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiTrainsOn"
+msgid "TRAINS ON THIS ROUTE"
+msgstr "TRENI SU QUESTO PERCORSO"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiTurns"
+msgid "In turn"
+msgstr "A turno"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiUnnamedRoute"
+msgid "Route {0}"
+msgstr "Percorso {0}"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiUnnamedStation"
+msgid "Unnamed station"
+msgstr "Stazione senza nome"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiUnnamedTrain"
+msgid "Unnamed train"
+msgstr "Treno senza nome"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiWait"
+msgid "BUT NO LONGER THAN (S)"
+msgstr "MA NON PIÙ DI (S)"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiWaitForever"
+msgid "No limit"
+msgstr "Nessun limite"
+

@@ -1,0 +1,502 @@
+# Hypertrains Korean translation.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: Hypertrains\n"
+"Language-Team: \n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: HypertrainsHologram.h
+msgctxt "Hypertrains,Busy"
+msgid "Stop the train first, away from its platforms"
+msgstr "먼저 열차를 플랫폼에서 떨어진 곳에 세우세요"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,ConfigDescription"
+msgid "Your own game's preferences; they change nothing for other players."
+msgstr "내 게임에만 적용되는 설정으로, 다른 플레이어에게는 영향을 주지 않습니다."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,ConfigName"
+msgid "Hypertrains"
+msgstr "Hypertrains"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,Console"
+msgid "Train Console"
+msgstr "Train Console"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,ConsoleInfo"
+msgid "Shows every train and route from wherever you put it: status, next stop, load and problems. Needs no power. Leaves room above for Hypermonitors' screens."
+msgstr "어디에 두든 모든 열차와 경로를 보여 줍니다: 상태, 다음 정차역, 적재량, 문제. 전력이 필요 없습니다. 위쪽에 Hypermonitors 화면을 둘 자리가 있습니다."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,CostsEarly"
+msgid "Early game"
+msgstr "초반"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,CostsFree"
+msgid "Free"
+msgstr "무료"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,CostsName"
+msgid "Research and build costs"
+msgstr "연구 및 건설 비용"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,CostsStandard"
+msgid "Standard"
+msgstr "표준"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,CostsTip"
+msgid "What this mod's research and buildings cost in this save. Applies straight away.\n\nStandard: the normal costs.\n\nEarly game: parts you can make much sooner.\n\nFree: no parts needed. Research is still done in order.\n\nDismantling gives back what a building costs at the time, not what you paid."
+msgstr "이 저장 게임에서 이 모드의 연구와 건물에 드는 비용입니다. 즉시 적용됩니다.\n\n표준: 일반 비용입니다.\n\n초반: 훨씬 일찍 만들 수 있는 부품입니다.\n\n무료: 부품이 필요 없습니다. 연구는 여전히 순서대로 진행합니다.\n\n해체하면 지불한 비용이 아니라 그 시점의 건물 비용을 돌려받습니다."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,FluidPlatform"
+msgid "Hyper Fluid Freight Platform Mk.{0}"
+msgstr "Hyper Fluid Freight Platform Mk.{0}"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,FluidPlatformFlux"
+msgid "Hyper Fluid Freight Platform Flux"
+msgstr "Hyper Fluid Freight Platform Flux"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,FluidPlatformInfo"
+msgid "Stores {0} m³ of fluid and loads or unloads a freight car in {1} seconds. Works with any station, or build it over another fluid freight platform."
+msgstr "유체 {0}m³를 보관하고 화물차 한 량을 {1}초 만에 싣거나 내립니다. 어느 정류장과도 작동하며, 다른 유체 화물 플랫폼 위에 건설할 수도 있습니다."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,FreightCar"
+msgid "Hyper Freight Car Mk.{0}"
+msgstr "Hyper Freight Car Mk.{0}"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,FreightCarFlux"
+msgid "Hyper Freight Car Flux"
+msgstr "Hyper Freight Car Flux"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,FreightCarInfo"
+msgid "Carries {0} stacks or {1} m³ of fluid at up to {2} km/h. Couples to any vehicle, or build it over another freight car."
+msgstr "{0}스택 또는 유체 {1}m³를 최고 시속 {2}km로 운반합니다. 어느 차량에나 연결되며, 다른 화물차 위에 건설할 수도 있습니다."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,GhostName"
+msgid "No train collisions"
+msgstr "열차 충돌 없음"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,GhostTip"
+msgid "Trains pass through each other instead of derailing, vanilla ones too. Applies straight away.\n\nOff: they collide, as in the game."
+msgstr "열차가 탈선하지 않고 서로 통과합니다. 일반 열차도 마찬가지입니다. 바로 적용됩니다.\n\n끄기: 게임처럼 충돌합니다."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,HyperTab"
+msgid "Hyper"
+msgstr "Hyper"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,HyperTabName"
+msgid "Show in the Hyper build menu tab"
+msgstr "건설 메뉴의 Hyper 탭에 표시"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,HyperTabTip"
+msgid "Off: trains and stations sit beside the game's own.\n\nOn: they move to their own Hyper tab, which the other Hyper mods share when installed."
+msgstr "끄기: 열차와 정류장이 게임의 것 옆에 놓입니다.\n\n켜기: 전용 Hyper 탭으로 옮겨집니다. 설치된 다른 Hyper 모드와 함께 씁니다."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,Locomotive"
+msgid "Hyper Locomotive Mk.{0}"
+msgstr "Hyper Locomotive Mk.{0}"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,LocomotiveFlux"
+msgid "Hyper Locomotive Flux"
+msgstr "Hyper Locomotive Flux"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,LocomotiveInfo"
+msgid "Up to {0} km/h, with {1} times the pull and {2} times the brakes of the vanilla locomotive. The slowest vehicle sets the train's top speed. Goes on any track, or build it over another locomotive."
+msgstr "최고 시속 {0}km, 일반 기관차의 {1}배 견인력과 {2}배 제동력. 열차의 최고 속도는 가장 느린 차량이 정합니다. 어느 철도에나 놓을 수 있고, 다른 기관차 위에 건설할 수도 있습니다."
+
+#: HypertrainsRoutes.cpp
+msgctxt "Hypertrains,MonitorDocked"
+msgid "{0} docked"
+msgstr "{0}: 정차 중"
+
+#: HypertrainsRoutes.cpp
+msgctxt "Hypertrains,MonitorLoad"
+msgid "{0} waiting for a load"
+msgstr "{0}: 적재 대기 중"
+
+#: HypertrainsRoutes.cpp
+msgctxt "Hypertrains,MonitorStock"
+msgid "{0} waiting, all stops stocked"
+msgstr "{0}: 대기 중, 모든 정차역 재고 충분"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,Off"
+msgid "Off"
+msgstr "꺼짐"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,On"
+msgid "On"
+msgstr "켜기"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,Platform"
+msgid "Hyper Freight Platform Mk.{0}"
+msgstr "Hyper Freight Platform Mk.{0}"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,PlatformFlux"
+msgid "Hyper Freight Platform Flux"
+msgstr "Hyper Freight Platform Flux"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,PlatformInfo"
+msgid "Stores {0} stacks and loads or unloads a freight car in {1} seconds. Works with any station, or build it over another freight platform."
+msgstr "{0}스택을 보관하고 화물차 한 량을 {1}초 만에 싣거나 내립니다. 어느 정류장과도 작동하며, 다른 화물 플랫폼 위에 건설할 수도 있습니다."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,PowerName"
+msgid "Power use (%)"
+msgstr "전력 사용량(%)"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,PowerTip"
+msgid "How much power this mod's trains, stations and platforms draw in this save, against their normal figures. Applies straight away, to every player.\n\nAt 0% they draw next to nothing, but still need a power line."
+msgstr "이 저장 파일에서 이 모드의 열차, 정류장, 플랫폼이 쓰는 전력의 비율입니다. 일반 수치 기준이며, 모든 플레이어에게 바로 적용됩니다.\n\n0%에서는 전력을 거의 쓰지 않지만 전선은 여전히 필요합니다."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,Research"
+msgid "Hypertrains Mk.{0}"
+msgstr "Hypertrains Mk.{0}"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,ResearchFlux"
+msgid "Hypertrains Flux"
+msgstr "Hypertrains Flux"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,ResearchInfo"
+msgid "Unlocks a locomotive, a freight car, both freight platforms and a train station: {0} stacks a freight car at up to {1} km/h."
+msgstr "기관차, 화물차, 화물 플랫폼 두 종류, 열차 정류장을 잠금 해제합니다. 화물차당 {0}스택, 최고 시속 {1}km."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,ResearchTree"
+msgid "Hypertrains"
+msgstr "Hypertrains"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,ResearchTreeInfo"
+msgid "Faster trains that carry more, and routes that send them where they are needed."
+msgstr "더 빠르고 더 많이 싣는 열차와, 필요한 곳으로 보내는 경로."
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,Section"
+msgid "Hypertrains"
+msgstr "Hypertrains"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,SectionStations"
+msgid "Hyper Train Stations"
+msgstr "Hyper Train Stations"
+
+#: Hypertrains.h
+msgctxt "Hypertrains,SettingsCategory"
+msgid "Hypertrains"
+msgstr "Hypertrains"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,Station"
+msgid "Hyper Train Station Mk.{0}"
+msgstr "Hyper Train Station Mk.{0}"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,StationFlux"
+msgid "Hyper Train Station Flux"
+msgstr "Hyper Train Station Flux"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,StationInfo"
+msgid "Use it to make routes that several trains can share, with stock targets and a load to wait for. Vanilla trains and stations can be on them too. Goes where a vanilla station goes, or build it over one."
+msgstr "여러 열차가 함께 쓰는 경로를 만듭니다. 목표 재고와 기다릴 적재량을 정할 수 있고, 일반 열차와 정류장도 넣을 수 있습니다. 일반 정류장이 들어가는 곳에 놓거나 그 위에 건설하세요."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusByPlayer"
+msgid "Driven by a player"
+msgstr "플레이어가 운전 중"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusDerailed"
+msgid "Derailed"
+msgstr "탈선함"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusDocked"
+msgid "At a station"
+msgstr "정류장에 있음"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusDriving"
+msgid "Under way"
+msgstr "운행 중"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusLongWait"
+msgid "Long wait at a signal"
+msgstr "신호에서 오래 대기 중"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusNoPath"
+msgid "No path to its next stop"
+msgstr "다음 정차역까지 길이 없음"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusNoPower"
+msgid "No power"
+msgstr "전력 없음"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusNoStops"
+msgid "No stops to go to"
+msgstr "갈 정차역이 없음"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusParked"
+msgid "Parked, autopilot off"
+msgstr "주차됨, 자동 운전 꺼짐"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusWaitLoad"
+msgid "Waiting for a load"
+msgstr "적재 대기 중"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,StatusWaitStock"
+msgid "Waiting: every stop has enough"
+msgstr "대기 중: 모든 정차역 재고 충분"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiAdd"
+msgid "Add"
+msgstr "추가"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiClose"
+msgid "Close"
+msgstr "닫기"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiCopy"
+msgid "Copy"
+msgstr "복사"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiDelete"
+msgid "Delete this route"
+msgstr "이 경로 삭제"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiDirty"
+msgid "Changes are not saved yet"
+msgstr "변경 사항이 아직 저장되지 않음"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiDrop"
+msgid "This route has changes that are not saved. Click again to drop them."
+msgstr "이 경로에 저장하지 않은 변경 사항이 있습니다. 다시 클릭하면 버립니다."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiHeadLoad"
+msgid "LOAD"
+msgstr "적재"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiHeadRoute"
+msgid "ROUTE"
+msgstr "경로"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiHeadStatus"
+msgid "STATUS"
+msgstr "상태"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiHeadStop"
+msgid "STOP"
+msgstr "정차역"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiHeadTrain"
+msgid "TRAIN"
+msgstr "열차"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiHint"
+msgid "A stop is skipped once its unloading platforms hold the items to keep (m³ for fluids), counting what trains are bringing. Docking rules and filters: in the station menu's timetable."
+msgstr "하역 플랫폼에 유지할 수량(유체는 m³)이 있으면 그 정차역은 건너뜁니다. 열차가 운반 중인 양도 셉니다. 정차 규칙과 필터: 정류장 메뉴의 시간표에서 설정합니다."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiKeepAny"
+msgid "No limit"
+msgstr "제한 없음"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiKeys"
+msgid "{0} or Esc closes this window"
+msgstr "{0} 또는 Esc로 이 창 닫기"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLoad"
+msgid "WAIT FOR A LOAD OF (%)"
+msgstr "기다릴 적재량 (%)"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLoadAny"
+msgid "Any"
+msgstr "제한 없음"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLowest"
+msgid "Lowest stock"
+msgstr "최저 재고"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiName"
+msgid "NAME"
+msgstr "이름"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiNewRoute"
+msgid "New route"
+msgstr "새 경로"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiNoRoutes"
+msgid "None yet."
+msgstr "아직 없습니다."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiNoStations"
+msgid "No stations found."
+msgstr "정류장을 찾지 못했습니다."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiNoStops"
+msgid "None yet. Add stations from the list on the right."
+msgstr "아직 없습니다. 오른쪽 목록에서 정류장을 추가하세요."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiNoTrains"
+msgid "No trains yet."
+msgstr "아직 열차가 없습니다."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiOrder"
+msgid "NEXT STOP"
+msgstr "다음 목적지"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiOwnTimetable"
+msgid "Its own timetable"
+msgstr "자체 시간표"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiRemove"
+msgid "Remove"
+msgstr "제거"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiRoutes"
+msgid "Routes"
+msgstr "경로"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiRoutesCaption"
+msgid "ROUTES"
+msgstr "경로"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiSave"
+msgid "Save"
+msgstr "저장"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiSearch"
+msgid "Search"
+msgstr "검색"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiStationMenu"
+msgid "Station menu"
+msgstr "정류장 메뉴"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiStations"
+msgid "STATIONS"
+msgstr "정류장"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiStop"
+msgid "{0}. {1}"
+msgstr "{0}. {1}"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiStops"
+msgid "STOPS, AND THE ITEMS TO KEEP AT EACH"
+msgstr "목적지와 각각 유지할 아이템 수"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiTrains"
+msgid "Trains"
+msgstr "열차"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiTrainsOn"
+msgid "TRAINS ON THIS ROUTE"
+msgstr "이 경로의 열차"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiTurns"
+msgid "In turn"
+msgstr "차례대로"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiUnnamedRoute"
+msgid "Route {0}"
+msgstr "경로 {0}"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiUnnamedStation"
+msgid "Unnamed station"
+msgstr "이름 없는 정류장"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiUnnamedTrain"
+msgid "Unnamed train"
+msgstr "이름 없는 열차"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiWait"
+msgid "BUT NO LONGER THAN (S)"
+msgstr "최대 대기 시간 (초)"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiWaitForever"
+msgid "No limit"
+msgstr "제한 없음"
+

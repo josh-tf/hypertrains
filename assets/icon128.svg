@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="#fff">
+  <!-- Hypertrains' symbol in the mod list: the tier mods' gauge over a train from the front. Rendered to Hypertrains/Resources/Icon128.png (docs/models.md). -->
+  <path d="M14.0 56.0A50 50 0 0 1 96.1 17.7L91.0 23.8A42 42 0 0 0 22.0 56.0ZM101.4 19.9A52 52 0 0 1 116.0 56.0L97.0 56.0A33 33 0 0 0 87.7 33.1ZM25.0 57.5L25.0 54.5L32.0 54.5L32.0 57.5ZM29.5 37.8L31.0 35.2L37.0 38.7L35.5 41.3ZM45.0 21.9L47.6 20.6L50.8 26.8L48.1 28.2ZM65.9 17.0L68.9 17.3L68.3 24.3L65.3 24.0Z"/>
+  <path d="M64.0 51.0L100.1 47.7L64.0 61.0Z"/><circle cx="64" cy="56" r="7"/>
+  <path fill-rule="evenodd" d="M44 69H84L92 77V105L86 111H42L36 105V77ZM45 77V89H83V77ZM43 96V103H53V96ZM75 96V103H85V96Z"/>
+  <path d="M46 114H82L94 125H84L79 120H49L44 125H34Z"/>
+</svg>

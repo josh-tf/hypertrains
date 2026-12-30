@@ -1,0 +1,17 @@
+# name top pull brake wagons straight radius grade dockdiv load action
+v300-b3-r4     300 3 3 4 1500 50 0 1 1 rate4
+v300-b1.5-r4   300 3 1.5 4 1500 50 0 1 1 rate4
+v300-b1.5      300 3 1.5 4 1500 50 0 1 1
+v450-b3-r4     450 5 3 4 1500 50 0 1 1 rate4
+v450-b3-r10    450 5 3 4 1500 50 0 1 1 rate10
+v600-b3-r10    600 8 3 4 1500 50 0 1 1 rate10
+v600-b8-r10    600 8 8 4 1500 50 0 1 1 rate10
+v600-b8-r40    600 8 8 4 1500 50 0 1 1 rate40
+hill20-r4      0   1 1 4 1500 50 20 1 1 rate4
+long16-r4      300 3 3 16 1500 50 0 1 1 rate4
+quick27        300 3 3 4 1000 50 0 27 1 quick
+full           0   1 1 4 1000 50 0 10 1 full
+full2          0   1 1 4 1000 50 0 10 1 full2
+queue          0   1 1 4 1000 50 0 1 1 queue
+queue600       600 8 8 4 2000 50 0 1 1 queue
+crash          0   1 1 4 1000 50 0 1 1 crash

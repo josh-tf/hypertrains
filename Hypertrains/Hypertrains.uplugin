@@ -1,0 +1,39 @@
+{
+  "FileVersion": 3,
+  "Version": 0,
+  "VersionName": "0.1.0",
+  "SemVersion": "0.1.0",
+  "FriendlyName": "Hypertrains",
+  "Description": "Faster trains that carry more: locomotives, freight cars, platforms and stations in six tiers plus the Flux, and routes with stock targets that several trains can share.",
+  "CreatedBy": "josh-tf",
+  "CreatedByURL": "https://github.com/josh-tf",
+  "DocsURL": "https://github.com/josh-tf/hypertrains",
+  "SupportURL": "https://github.com/josh-tf/hypertrains/issues",
+  "Category": "Transportation",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "IsBetaVersion": true,
+  "GameVersion": ">=520140",
+  "AcceptsAnyRemoteVersion": false,
+  "Modules": [
+    {
+      "Name": "Hypertrains",
+      "Type": "Runtime",
+      "LoadingPhase": "PostDefault"
+    }
+  ],
+  "LocalizationTargets": [
+    {
+      "Name": "Hypertrains",
+      "LoadingPolicy": "Always",
+      "ConfigGenerationPolicy": "Never"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "SML",
+      "Enabled": true,
+      "SemVersion": "^3.12.1"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# name top pull brake wagons straight radius grade dockdiv load action slots wagontop
+vanilla        0   1 1 4 1000 50 0 1 1
+Mk1            160 1.25 1.25 4 1000 50 0 1.25 1 rate4 40
+Mk2            200 1.5 1.5 4 1000 50 0 1.5 1 rate4 48
+Mk3            250 2 2 4 1000 50 0 2 1 rate4 56
+Mk4            300 3 2.5 4 1000 50 0 2.5 1 rate4 64
+Mk5            375 4 3 4 1000 50 0 3 1 rate4 80
+Mk6            450 5 4 4 1000 50 0 3.5 1 rate4 96
+Flux           600 8 5 4 1000 50 0 4 1 rate4 128
+Flux-3km       600 8 5 4 3000 50 0 4 1 rate4 128
+Flux-long16    600 8 5 16 1000 50 0 4 1 rate4 128
+Flux-hill20    600 8 5 4 3000 50 20 4 1 rate4 128
+Mk1-hill20     160 1.25 1.25 4 3000 50 20 1.25 1 rate4 40
+FluxLoco-vanWagons 600 8 5 4 1000 50 0 1 1 rate4 0 200
+full           0   1 1 4 1000 50 0 10 1 full
+full2          0   1 1 4 1000 50 0 10 1 full2

@@ -1,0 +1,6 @@
+dist/
+out/
+Hypertrains/Content/
+/vanilla
+__pycache__/
+/approve-public-text.md

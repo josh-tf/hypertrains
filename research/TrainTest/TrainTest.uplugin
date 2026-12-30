@@ -1,0 +1,21 @@
+{
+  "FileVersion": 3,
+  "Version": 0,
+  "VersionName": "0.0.1",
+  "SemVersion": "0.0.1",
+  "FriendlyName": "Train Test",
+  "Description": "Throwaway test: measures trains on test loops on a dedicated server. Not for normal play.",
+  "CreatedBy": "josh-tf",
+  "Category": "Logistics",
+  "CanContainContent": false,
+  "EnabledByDefault": true,
+  "IsBetaVersion": true,
+  "GameVersion": ">=520140",
+  "AcceptsAnyRemoteVersion": true,
+  "Modules": [
+    { "Name": "TrainTest", "Type": "Runtime", "LoadingPhase": "PostDefault" }
+  ],
+  "Plugins": [
+    { "Name": "SML", "Enabled": true, "SemVersion": "^3.12.1" }
+  ]
+}
