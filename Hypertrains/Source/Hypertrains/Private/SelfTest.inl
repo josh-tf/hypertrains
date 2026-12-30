@@ -6,7 +6,6 @@
 #include "Buildables/FGBuildableRailroadTrack.h"
 #include "Buildables/FGBuildableConveyorBelt.h"
 #include "Buildables/FGBuildablePipeline.h"
-#include "Buildables/FGBuildableManufacturer.h"
 #include "Buildables/FGBuildableStorage.h"
 #include "FGBuildableSubsystem.h"
 #include "FGCentralStorageSubsystem.h"
@@ -1191,19 +1190,17 @@ struct FHypertrainsSelfTest
         By->Destroy();
         return Why.IsEmpty();
     }
-    /** What Smart Trains' own menus and chat commands call: a supplier, a consumer with a machine behind it, and a train to manage. */
+    /** What Smart Trains' own menus and chat commands call: a supplier, a consumer with belts behind it, and a train to manage. */
     static void Smart()
     {
         void *Library = FPlatformProcess::GetDllHandle(*FModuleManager::Get().GetModuleFilename(TEXT("SmartTrains")));
         const auto Role = reinterpret_cast<void (*)(AActor *, ACargo *, uint8, const TArray<TSubclassOf<UFGItemDescriptor>> &, const FString &)>(
             FPlatformProcess::GetDllExport(Library, TEXT("_ZN12ASTSubsystem17SetPlatformConfigEP30AFGBuildableTrainPlatformCargo7ESTRoleRK6TArrayI11FSTItemRule22TSizedDefaultAllocatorILi32EEERK7FString")));
-        const auto Machines = reinterpret_cast<void (*)(AActor *, ACargo *, const TArray<TWeakObjectPtr<const AActor>> &)>(
-            FPlatformProcess::GetDllExport(Library, TEXT("_ZN12ASTSubsystem19SetPlatformMachinesEP30AFGBuildableTrainPlatformCargoRK6TArrayI14TWeakObjectPtrIK6AActor14FWeakObjectPtrE22TSizedDefaultAllocatorILi32EEE")));
         const auto Manage = reinterpret_cast<bool (*)(AActor *, AFGTrain *, bool, const FString &, FString &, bool)>(
             FPlatformProcess::GetDllExport(Library, TEXT("_ZN12ASTSubsystem15SetTrainManagedEP8AFGTrainbRK7FStringRS2_b")));
         AActor *Theirs = Store->SmartTrains.Get();
-        Check(TEXT("Smart Trains is found"), Theirs && Role && Machines && Manage, GetNameSafe(Theirs));
-        if (!Theirs || !Role || !Machines || !Manage)
+        Check(TEXT("Smart Trains is found"), Theirs && Role && Manage, GetNameSafe(Theirs));
+        if (!Theirs || !Role || !Manage)
             return;
         FRig &R = Named(TEXT("smart"));
         AFGTrain *Train = R.Trains[0].Is.Get();
@@ -1211,12 +1208,22 @@ struct FHypertrainsSelfTest
         const FHypertrainsRoute *Route = Store->RouteOf(Train);
         const int32 Id = Route ? Route->Id : 0;
         ACargo *From = PlatformsOf(R.Stations[0].Get())[0], *To = PlatformsOf(R.Stations[1].Get())[0];
-        auto *Uses = Put<AFGBuildableManufacturer>(Vanilla(TEXT("Factory/AssemblerMk1/Build_AssemblerMk1")), FTransform(To->GetActorLocation() + FVector(0, 0, 4000)));
-        Uses->SetRecipe(LoadClass<UFGRecipe>(nullptr, TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_IronPlateReinforced.Recipe_IronPlateReinforced_C")));
+        // Its need is what the belts out of its platform carry.
+        TInlineComponentArray<UFGFactoryConnectionComponent *> Ports(To);
+        for (UFGFactoryConnectionComponent *Port : Ports)
+            if (Port->GetDirection() == EFactoryConnectionDirection::FCD_OUTPUT)
+            {
+                const FVector Along = Port->GetForwardVector() * 1000;
+                Put<AFGBuildableConveyorBelt>(Vanilla(TEXT("Factory/ConveyorBeltMk6/Build_ConveyorBeltMk6")), FTransform(Port->GetComponentLocation()), [&](AFGBuildableConveyorBelt *Belt) {
+                    *Belt->GetMutableSplinePointData() = {FSplinePointData(FVector::ZeroVector, Along), FSplinePointData(Along, Along)};
+                    Belt->GetConnection0()->SetDirection(EFactoryConnectionDirection::FCD_INPUT);
+                    Belt->GetConnection1()->SetDirection(EFactoryConnectionDirection::FCD_OUTPUT);
+                    Belt->GetConnection0()->SetConnection(Port);
+                });
+            }
         const FString By = TEXT("self-test");
         Role(Theirs, From, 1, {Plate}, By); // supply
         Role(Theirs, To, 2, {Plate}, By);   // demand
-        Machines(Theirs, To, {Uses});
         FString Why;
         const bool bManaged = Manage(Theirs, Train, true, By, Why, true);
         Later(3.f, [=] {
