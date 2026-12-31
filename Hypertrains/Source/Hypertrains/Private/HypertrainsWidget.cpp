@@ -103,8 +103,15 @@ UHypertrainsWindow::UHypertrainsWindow(const FObjectInitializer &ObjectInitializ
     mDesiredAlignmentSize = FSlateChildSize(ESlateSizeRule::Fill);
 }
 
+#if WITH_DEV_AUTOMATION_TESTS
+UHypertrainsRemoteCallObject *HypertrainsWikiRemote = nullptr; // Tests/HypertrainsWikiCaptureTest.cpp
+#endif
 UHypertrainsRemoteCallObject *UHypertrainsWindow::Remote() const
 {
+#if WITH_DEV_AUTOMATION_TESTS
+    if (HypertrainsWikiRemote)
+        return HypertrainsWikiRemote;
+#endif
     auto *Player = Cast<AFGPlayerController>(GetOwningPlayer());
     return Player ? Player->GetRemoteCallObjectOfClass<UHypertrainsRemoteCallObject>() : nullptr;
 }

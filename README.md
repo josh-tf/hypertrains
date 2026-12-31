@@ -6,6 +6,8 @@ An unofficial [Satisfactory](https://www.satisfactorygame.com/) mod: faster trai
 
 Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Windows and Linux dedicated servers. In beta.
 
+**[Full documentation on the wiki](https://github.com/josh-tf/hypertrains/wiki)** · [Report a problem](https://github.com/josh-tf/hypertrains/issues)
+
 ## Get started
 
 1. Research **Hypertrains Mk.1** in the MAM's **Hypertrains** tree.
@@ -74,33 +76,13 @@ The **Hyper Railcar** is a fast car for four people, on the same track as your t
 
 ## Costs
 
-| Tier | Station or locomotive | Research |
-| --- | --- | --- |
-| Mk.1 | 10 Heavy Modular Frame, 10 Computer, 50 Alclad Aluminum Sheet, 50 Aluminum Casing | 50 Heavy Modular Frame, 100 Computer, 200 Alclad Aluminum Sheet, 200 Aluminum Casing |
-| Mk.2 | 5 Fused Modular Frame, 5 Supercomputer, 5 Turbo Motor, 100 Steel Pipe | 50 Fused Modular Frame, 50 Supercomputer, 50 Turbo Motor, 500 Steel Pipe |
-| Mk.3 | 10 Fused Modular Frame, 25 Ficsite Trigon, 13 Time Crystal, 3 Superposition Oscillator | 200 Ficsite Trigon, 100 Time Crystal, 50 Superposition Oscillator |
-| Mk.4 | 10 Fused Modular Frame, 5 Cooling System, 5 Radio Control Unit, 25 SAM Fluctuator | 50 Fused Modular Frame, 100 Cooling System, 50 Radio Control Unit, 250 SAM Fluctuator |
-| Mk.5 | 13 Fused Modular Frame, 25 Dark Matter Crystal, 5 Pressure Conversion Cube, 3 Neural-Quantum Processor | 200 Dark Matter Crystal, 50 Pressure Conversion Cube, 50 Neural-Quantum Processor |
-| Mk.6 | 25 Fused Modular Frame, 50 Dark Matter Crystal, 5 Singularity Cell, 5 Neural-Quantum Processor, 5 Superposition Oscillator | 100 Singularity Cell, 100 Neural-Quantum Processor, 100 Superposition Oscillator, 250 Fused Modular Frame |
-| Flux | 25 Fused Modular Frame, 100 Dark Matter Crystal, 10 Singularity Cell, 10 Neural-Quantum Processor, 10 Superposition Oscillator | 200 Singularity Cell, 200 Neural-Quantum Processor, 500 Dark Matter Crystal, 200 Superposition Oscillator |
+A Mk.1 locomotive or station costs 10 Heavy Modular Frame, 10 Computer, 50 Alclad Aluminum Sheet and 50 Aluminum Casing. A freight car or platform costs half of what a locomotive or station does, rounded up. Each research unlocks that tier's five parts, and leads to the next. **[All costs](https://github.com/josh-tf/hypertrains/wiki/Tiers-and-Costs#costs)** are on the wiki.
 
-A freight car or platform costs half of that, rounded up. Each research unlocks that tier's five parts, and leads to the next. The Train Console costs 2 Computer, 20 Steel Beam and 50 Cable. The Railcar costs 10 Heavy Modular Frame, 10 Computer, 20 Motor and 50 Aluminum Casing, or 10 Modular Frame, 10 Motor and 50 Steel Beam with early game costs.
+Each save has a **Research and build costs** setting, under pause menu > **Mod Savegame Settings**. It applies straight away, to every player:
 
-**Costs.** Each save has a **Research and build costs** setting, under pause menu > **Mod Savegame Settings**. It applies straight away, to every player:
-
-- **Standard:** the costs above. Changes other mods make to them, such as ContentLib patches, are kept.
-- **Early game:** parts you can make much sooner, in the table below.
+- **Standard:** the normal costs. Changes other mods make to them, such as ContentLib patches, are kept.
+- **Early game:** parts you can make much sooner.
 - **Free:** no parts needed. Research is still done in order.
-
-| Early game | Research (MAM) | Station or locomotive |
-| --- | --- | --- |
-| Mk.1 | 50 Modular Frame, 50 Motor, 200 Steel Beam | 10 Modular Frame, 10 Motor, 50 Steel Beam |
-| Mk.2 | 100 Modular Frame, 100 Motor, 100 Encased Industrial Beam | 15 Modular Frame, 15 Motor, 30 Encased Industrial Beam |
-| Mk.3 | 25 Heavy Modular Frame, 100 Motor, 200 Encased Industrial Beam | 5 Heavy Modular Frame, 20 Motor, 50 Encased Industrial Beam |
-| Mk.4 | 50 Heavy Modular Frame, 50 Computer, 200 Plastic | 10 Heavy Modular Frame, 10 Computer, 50 Plastic |
-| Mk.5 | 50 Heavy Modular Frame, 100 Computer, 200 Alclad Aluminum Sheet | 15 Heavy Modular Frame, 20 Computer, 50 Alclad Aluminum Sheet |
-| Mk.6 | 100 Heavy Modular Frame, 100 Computer, 300 Alclad Aluminum Sheet | 20 Heavy Modular Frame, 30 Computer, 100 Alclad Aluminum Sheet |
-| Flux | 100 Heavy Modular Frame, 200 Computer, 300 Alclad Aluminum Sheet, 300 Aluminum Casing | 30 Heavy Modular Frame, 40 Computer, 100 Alclad Aluminum Sheet, 100 Aluminum Casing |
 
 Dismantling gives back what a part costs at the time, not what you paid.
 
@@ -125,8 +107,6 @@ Pause menu > **Mods** > **Hypertrains**, for your own game only:
 ## Before you uninstall
 
 Remove your routes, empty the Hyper parts and dismantle them. They and their contents go with the mod. Vanilla parts are not changed.
-
-[Report a problem](https://github.com/josh-tf/hypertrains/issues)
 
 Use the same mod version on host and clients, and keep a backup of saves you test with.
 
