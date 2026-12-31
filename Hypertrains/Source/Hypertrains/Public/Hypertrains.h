@@ -377,7 +377,8 @@ class HYPERTRAINS_API UHypertrainsWindow : public UFGInteractWidget
     void Open(int32 Route);
     /** Asks before unsaved changes are dropped: true the second time. For: the route to open, or a way to leave. */
     bool MayDrop(int32 For);
-    static constexpr int32 LeavingWindow = MAX_int32 - 1, LeavingForMenu = MAX_int32 - 2;
+    static constexpr int32 LeavingWindow = MAX_int32 - 1;
+    static constexpr int32 LeavingForMenu = MAX_int32 - 2;
     TSharedRef<SWidget> RoutesTab();
     TSharedRef<SWidget> TrainsTab();
     void FillRoutes();
