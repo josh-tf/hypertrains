@@ -367,6 +367,9 @@ class HYPERTRAINS_API UHypertrainsWindow : public UFGInteractWidget
     bool bTrains = false;
 
   private:
+#if WITH_DEV_AUTOMATION_TESTS
+    friend class FHypertrainsWikiCaptureTest;
+#endif
     UHypertrainsRemoteCallObject *Remote() const;
     const FHypertrainsTrainInfo *InfoOf(int32 Train) const;
     AFGBuildableRailroadStation *Here() const;

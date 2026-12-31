@@ -188,8 +188,15 @@ bool HypertrainsGame::IsMixed(const AFGTrain &Train)
 
 // --- The subsystem -----------------------------------------------------------------------------------------------------
 
+#if WITH_DEV_AUTOMATION_TESTS
+AHypertrainsSubsystem *HypertrainsWikiStore = nullptr; // Tests/HypertrainsWikiCaptureTest.cpp
+#endif
 AHypertrainsSubsystem *HypertrainsStore(const UObject *Context)
 {
+#if WITH_DEV_AUTOMATION_TESTS
+    if (HypertrainsWikiStore)
+        return HypertrainsWikiStore;
+#endif
     UWorld *World = Context ? Context->GetWorld() : nullptr;
     auto *Manager = World ? World->GetSubsystem<USubsystemActorManager>() : nullptr;
     return Manager ? Manager->GetSubsystemActor<AHypertrainsSubsystem>() : nullptr;
