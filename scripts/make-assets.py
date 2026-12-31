@@ -4,6 +4,7 @@ Each tier's vehicles and buildings are children of the game's (so they keep its 
 one more component, plus build menu descriptors, recipes and a research. Names, costs and numbers are set at runtime (Hypertrains.cpp).
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -44,6 +45,9 @@ for tier in TIERS:
 blueprint("Build_HyperTrainConsole", ours("Console"))
 blueprint("Desc_HyperTrainConsole", ours("BuildingDescriptor"))
 blueprint("Recipe_HyperTrainConsole", ours("Recipe"))
+blueprint("BP_HyperRailcar", unreal.EditorAssetLibrary.load_blueprint_class(BUILDABLE + KINDS["HyperLocomotive"][1]))  # drives as a locomotive does
+blueprint("Desc_HyperRailcar", ours("VehicleDescriptor"))
+blueprint("Recipe_HyperRailcar", ours("Recipe"))
 
 # The MAM research tree: a column of tiers, Mk.1 at the top, each leading to the next. The node
 # data is a Blueprint struct, so it is filled in from text with the game's own field names (as Hyperpipes' make-assets.py). Its
@@ -147,6 +151,8 @@ def light(tier, colour):
 
 
 factory_material = vanilla("/Game/FactoryGame/-Shared/Material/MI_Factory_Base_01")
+decals = vanilla("/Game/FactoryGame/Buildable/-Shared/Material/DecalColor_Masked")
+glass = vanilla(BUILDABLE + "Vehicle/Train/Locomotive/Material/MI_TrainGlass")
 lights = {tier: light(tier, colour) for tier, colour in zip(TIERS, TIER_COLOURS)}
 options = unreal.FbxImportUI()
 options.import_mesh = True
@@ -175,7 +181,7 @@ def model(name, tier):
     """Imports make-models.py's OBJ and checks it landed where make-models.py built it: the parts' bounds, in the axes of
     the game's mesh (Blender's Y is Unreal's -Y)."""
     mesh = import_file("SM_%s.obj" % name, "Models", options)
-    slots = {"factory": factory_material, "light": lights[tier]}
+    slots = {"factory": factory_material, "light": lights[tier], "decal": decals, "glass": glass}
     for index, slot in enumerate(mesh.static_materials):
         mesh.set_material(index, slots[str(slot.material_slot_name)])
     got = mesh.get_bounds()
@@ -210,7 +216,7 @@ def root(blueprint):
 
 
 # On the building's root, or on the body of a vehicle, which stays still while its bogies turn. Every client makes them with the actor.
-for name, prefix, tier in [(kind + tier, prefix, tier) for kind, (prefix, _) in KINDS.items() for tier in TIERS]:
+for name, prefix, tier in [(kind + tier, prefix, tier) for kind, (prefix, _) in KINDS.items() for tier in TIERS] + [("HyperRailcar", "BP_", "Mk1")]:
     mesh, actor = model(name, tier), unreal.EditorAssetLibrary.load_asset("/Hypertrains/" + prefix + name)
     onto = root(actor)
     body = S.get_object_for_blueprint(subobjects.k2_find_subobject_data_from_handle(onto), actor)
@@ -231,16 +237,43 @@ for name, prefix, tier in [(kind + tier, prefix, tier) for kind, (prefix, _) in 
     if component(actor, "HypertrainsParts")[1].static_mesh != mesh:
         raise RuntimeError(name + " did not keep its parts")
 
+# The Railcar's cabin stands on a low frame, so it is what players hit: two boxes in the game's freight container's own collision profile.
+cabin = unreal.EditorAssetLibrary.load_asset("/Hypertrains/Models/SM_HyperRailcar")
+editor.remove_collisions(cabin)
+geometry, elements = unreal.KAggregateGeom(), []
+for x, z, length, width, height in ((0, 365, 1540, 550, 270), (-150, 575, 1140, 420, 170)):
+    element = unreal.KBoxElem()
+    element.set_editor_property("center", unreal.Vector(x, 0, z))
+    for axis, size in zip(("x", "y", "z"), (length, width, height)):
+        element.set_editor_property(axis, size)
+    elements.append(element)
+geometry.set_editor_property("box_elems", elements)
+cabin.get_editor_property("body_setup").set_editor_property("agg_geom", geometry)
+if editor.get_simple_collision_count(cabin) != len(elements):
+    raise RuntimeError("The Railcar did not keep its collision boxes")
+save(cabin)
+railcar = unreal.EditorAssetLibrary.load_asset("/Hypertrains/BP_HyperRailcar")
+component(railcar, "HypertrainsParts")[1].set_collision_profile_name("RailroadVehicle")
+unreal.BlueprintEditorLibrary.compile_blueprint(railcar)
+save(railcar)
+if str(component(railcar, "HypertrainsParts")[1].get_collision_profile_name()) != "RailroadVehicle":
+    raise RuntimeError("The Railcar did not keep its collision")
+
 # The console's model is one mesh of ours, with boxes for the build gun, the Use key and the player to hit.
 desk = model("HyperTrainConsole", "Mk1")
 editor.remove_collisions(desk)
 geometry, elements = unreal.KAggregateGeom(), []
-for centre, size in (((0, 3, 36), (290, 84, 72)), ((0, 0, 92), (296, 104, 24))):
-    element = unreal.KBoxElem()
-    element.set_editor_property("center", unreal.Vector(centre[0], -centre[1], centre[2]))
-    for axis, length in zip(("x", "y", "z"), size):
-        element.set_editor_property(axis, length)
-    elements.append(element)
+for side in (-1, 0, 1):  # the middle and both wings, turned in as in make-models.py's console(): the desk's cabinet, and what slopes up over it
+    for y, z, depth, height in ((17, 31, 62, 62), (10, 79, 76, 34), (35, 105, 28, 18)):
+        x, turn = side * 24.5, math.radians(26) * side
+        element = unreal.KBoxElem()
+        # Blender's y is Unreal's -y, so the turn changes sign too
+        element.set_editor_property("center", unreal.Vector(side * 64 + math.cos(turn) * x + math.sin(turn) * (y + 28), -(-28 - math.sin(turn) * x + math.cos(turn) * (y + 28)), z)
+                                    if side else unreal.Vector(0, -y, z))
+        element.set_editor_property("rotation", unreal.Rotator(roll=0, pitch=0, yaw=26 * side))
+        for axis, length in zip(("x", "y", "z"), (57 if side else 124, depth, height)):
+            element.set_editor_property(axis, length)
+        elements.append(element)
 geometry.set_editor_property("box_elems", elements)
 desk.get_editor_property("body_setup").set_editor_property("agg_geom", geometry)
 if editor.get_simple_collision_count(desk) != len(elements):
@@ -264,7 +297,7 @@ def ui_icon(name):
     return save(icon)
 
 
-for name in [kind + tier for kind in KINDS for tier in TIERS] + ["HyperTrainConsole"]:
+for name in [kind + tier for kind in KINDS for tier in TIERS] + ["HyperTrainConsole", "HyperRailcar"]:
     descriptor = unreal.EditorAssetLibrary.load_asset("/Hypertrains/Desc_" + name)
     for size, field in ((256, "mSmallIcon"), (512, "mPersistentBigIcon")):
         unreal.get_default_object(descriptor.generated_class()).set_editor_property(field, ui_icon("%s_%d" % (name, size)))

@@ -181,6 +181,16 @@ msgid "How much power this mod's trains, stations and platforms draw in this sav
 msgstr "이 저장 파일에서 이 모드의 열차, 정류장, 플랫폼이 쓰는 전력의 비율입니다. 일반 수치 기준이며, 모든 플레이어에게 바로 적용됩니다.\n\n0%에서는 전력을 거의 쓰지 않지만 전선은 여전히 필요합니다."
 
 #: Hypertrains.cpp
+msgctxt "Hypertrains,Railcar"
+msgid "Hyper Railcar"
+msgstr "Hyper Railcar"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,RailcarInfo"
+msgid "Seats four and reaches {0} km/h on straight track. Use it to drive, or to ride along when someone else is driving. Needs a powered track. With a timetable it drives itself, and turns round where it stands when the next station is behind it."
+msgstr "4인승이며 직선 철도에서 시속 {0}km까지 달립니다. 사용하면 운전하고, 다른 사람이 운전 중이면 함께 탑니다. 전력이 공급되는 철도가 필요합니다. 시간표가 있으면 스스로 달리며, 다음 정류장이 뒤쪽에 있으면 제자리에서 방향을 돌립니다."
+
+#: Hypertrains.cpp
 msgctxt "Hypertrains,Research"
 msgid "Hypertrains Mk.{0}"
 msgstr "Hypertrains Mk.{0}"

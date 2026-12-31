@@ -32,6 +32,16 @@
 #include "Misc/FileHelper.h"
 #include "Modules/ModuleManager.h"
 #include "Resources/FGItemDescriptor.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/BlueprintGeneratedClass.h"
+#include "Engine/SCS_Node.h"
+#include "Engine/SimpleConstructionScript.h"
+#include "EngineUtils.h"
+#include "FGCharacterPlayer.h"
+#include "FGPlayerController.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/GameModeBase.h"
+#include "RailcarSeat.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogTrainTest, Display, All);
 
@@ -122,6 +132,7 @@ UFGTrainPlatformConnection *End(AFGBuildableTrainPlatform *P, int32 I)
     return At<TObjectPtr<UFGTrainPlatformConnection>>(P, AFGBuildableTrainPlatform::StaticClass(), I ? TEXT("mPlatformConnection1") : TEXT("mPlatformConnection0"))->Get();
 }
 
+namespace Railcar { void Dress(AFGRailroadVehicle *V); }
 AFGRailroadVehicle *Vehicle(UWorld *W, UClass *Class, const FRig &R, AFGBuildableRailroadTrack *On, float Offset)
 {
     FVector Loc, Dir;
@@ -161,6 +172,8 @@ AFGRailroadVehicle *Vehicle(UWorld *W, UClass *Class, const FRig &R, AFGBuildabl
         }
     if (R.C.Slots && V->IsA<AFGFreightWagon>())
         *At<int32>(V, AFGFreightWagon::StaticClass(), TEXT("mInventorySize")) = R.C.Slots;
+    if (R.C.Act == TEXT("railcar"))
+        Railcar::Dress(V);
     V->SetTrackPosition(Pos);
     V->FinishSpawning(T);
     return V;
@@ -319,6 +332,7 @@ void Consts()
            TrainConstants::RESTRICTED_SPEED_DISTANCE, TrainConstants::MIN_SPEED_FOR_DERAILMENT);
 }
 
+namespace Railcar { void Build(UWorld *W); }
 void Build(UWorld *W)
 {
     Rigs.Reset();
@@ -345,6 +359,8 @@ void Build(UWorld *W)
         return;
     }
     Consts();
+    if (Path.Contains(TEXT("railcar")))
+        Railcar::Build(W);
     float Y = -250000;
     for (const FString &Line : Lines)
     {
@@ -540,6 +556,7 @@ void Poll(FRig &R, double Now)
     R.State = State, R.StateAt = Now;
     R.MaxV = R.MaxAcc = R.MaxDec = R.MaxGap = 0;
 }
+#include "RailcarTest.inl"
 } // namespace
 
 class FTrainTestModule : public FDefaultGameModuleImpl
@@ -563,6 +580,7 @@ class FTrainTestModule : public FDefaultGameModuleImpl
                 if (!bTrains && W->GetTimeSeconds() > Started + 5)
                 {
                     bTrains = true;
+                    Railcar::Trains(W);
                     for (FRig &R : Rigs)
                         if (R.C.Act == TEXT("queue") || R.C.Act == TEXT("crash"))
                             BuildTrain(W, R, true);
@@ -572,6 +590,9 @@ class FTrainTestModule : public FDefaultGameModuleImpl
                 }
                 for (FRig &R : Rigs)
                     Poll(R, W->GetTimeSeconds());
+                if (bTrains)
+                    for (auto &L : Railcar::Lines)
+                        Railcar::Poll(*L, W->GetTimeSeconds());
             }
             return true;
         }));

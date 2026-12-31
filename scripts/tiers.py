@@ -9,7 +9,8 @@ KINDS = {"HyperLocomotive": ("BP_", "Vehicle/Train/Locomotive/BP_Locomotive"), "
 
 def assets():
     return [prefix + kind + tier for kind, (own, _) in KINDS.items() for prefix in (own, "Desc_", "Recipe_") for tier in TIERS] + \
-        ["Research_Hypertrains" + tier for tier in TIERS] + ["Build_HyperTrainConsole", "Desc_HyperTrainConsole", "Recipe_HyperTrainConsole", "ResearchTree_Hypertrains"]
+        ["Research_Hypertrains" + tier for tier in TIERS] + ["Build_HyperTrainConsole", "Desc_HyperTrainConsole", "Recipe_HyperTrainConsole",
+                                                                  "BP_HyperRailcar", "Desc_HyperRailcar", "Recipe_HyperRailcar", "ResearchTree_Hypertrains"]
 
 
 if __name__ == "__main__":

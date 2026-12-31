@@ -181,6 +181,16 @@ msgid "How much power this mod's trains, stations and platforms draw in this sav
 msgstr "此存档中，本模组的列车、车站和站台的耗电量，相对于正常数值。立即对所有玩家生效。\n\n设为 0% 时几乎不耗电，但仍需接入电线。"
 
 #: Hypertrains.cpp
+msgctxt "Hypertrains,Railcar"
+msgid "Hyper Railcar"
+msgstr "Hyper Railcar"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,RailcarInfo"
+msgid "Seats four and reaches {0} km/h on straight track. Use it to drive, or to ride along when someone else is driving. Needs a powered track. With a timetable it drives itself, and turns round where it stands when the next station is behind it."
+msgstr "可乘坐四人，在直线铁轨上可达 {0} 公里/小时。使用即可驾驶；若已有人驾驶，则作为乘客上车。需要通电的铁轨。设好时刻表后会自动行驶，下一站在身后时会原地掉头。"
+
+#: Hypertrains.cpp
 msgctxt "Hypertrains,Research"
 msgid "Hypertrains Mk.{0}"
 msgstr "Hypertrains Mk.{0}"

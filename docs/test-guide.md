@@ -1,8 +1,8 @@
-# Testing 0.1.0 in the game
+# Testing 0.2.0 in the game
 
-About 25 minutes. The server checks cover sizes, speeds, routing, upgrades, cargo and saving. This is for what they can't see. Use a copy of a save.
+About 35 minutes. The server checks cover sizes, speeds, routing, upgrades, cargo and saving. This is for what they can't see. Use a copy of a save.
 
-1. **Icons.** The mod has its icon in pause menu > **Mods**. All 35 parts and the Train Console have one in the build menu, and so do the MAM tree and its researches.
+1. **Icons.** The mod has its icon in pause menu > **Mods**. All 35 parts, the Train Console and the Railcar have one in the build menu, and so do the MAM tree and its researches.
 2. **Build.** Place a station, a platform, a locomotive and a freight car of two tiers. The lights are in the tier's colour and sit flat on the model. Paint one: the lights keep their colour.
 3. **Ride.** Drive a Flux locomotive yourself, then ride along on autopilot. The lights stay on the train through curves, and it stops smoothly at a platform.
 4. **Loading.** Watch a container swap at Mk.1 and at the Flux. It is quick, and the container is in place when the train leaves.
@@ -13,4 +13,7 @@ About 25 minutes. The server checks cover sizes, speeds, routing, upgrades, carg
 9. **Train Console.** Place it, use it, and hang a Hypermonitors screen above or behind it.
 10. **No train collisions.** With the setting on, drive into another train: you pass through it. Off again: you don't.
 11. **Two players.** The other player sees the lights on a moving train, and a route one of you saves shows for both.
-12. **Hyper tab, costs and power.** Each setting changes the build menu straight away and is still there after a reload.
+12. **Railcar, alone.** Get in, drive a long straight, a curve and a hill, and brake. Look at the glass, the wheels, how you sit and the view. Get out standing still, then while moving.
+13. **Railcar by itself.** Give it two stops at dead ends and ride along: it turns round at each end and you keep your seat.
+14. **Railcar, two players.** One drives, the other rides along. The driver gets out: the other can take over. One leaves the game while seated, then joins again.
+15. **Hyper tab, costs and power.** Each setting changes the build menu straight away and is still there after a reload.

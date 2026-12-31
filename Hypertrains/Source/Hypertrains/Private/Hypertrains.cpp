@@ -59,6 +59,10 @@ constexpr float GameTop = 120.f, GamePlatformMW = 50.f;
 constexpr int32 PlatformColumns = 12, GameCarSlots = 32, GamePlatformSlots = 48;
 TMap<const UClass *, FHypertrainsPart> Parts; // filled at startup, read only after
 FFloatInterval GameLocomotiveMW(25.f, 110.f);
+// The Railcar: light, so with a fifth of the pull, the same at every speed, and a tenth of the air drag, which held it at 400 km/h (docs/railcar.md).
+const FHypertrainsTier RailcarRow = {TEXT("Railcar"), 1000.f, .2f, .5f, 0, 0, 1.f, 1.f};
+constexpr float RailcarKg = 30000.f, RailcarDrag = .1f, RailcarMW = 200.f;
+UClass *Railcar = nullptr;
 
 UClass *Load(const FString &Asset) { return LoadClass<UObject>(nullptr, *FString::Printf(TEXT("/Hypertrains/%s.%s_C"), *Asset, *Asset)); }
 UClass *LoadResearch(int32 Tier) { return Load(FString(TEXT("Research_Hypertrains")) + TierRows[Tier].Suffix); }
@@ -208,12 +212,18 @@ void SetPower(UObject *Object, const FHypertrainsPart &Part)
     else if (Part.Kind != EHypertrainsKind::FreightCar)
         Set<float>(Object, AFGBuildableFactory::StaticClass(), TEXT("mPowerConsumption"), ScaledMW(GamePlatformMW * Row.Power));
 }
+FFloatInterval RailcarPower() { return FFloatInterval(ScaledMW(GameLocomotiveMW.Min), ScaledMW(RailcarMW)); }
 /** What our parts draw follows the setting: the build menu's and every new one's on the class, then the built ones and what they ask the grid for. */
 void SetPower(UWorld *World)
 {
     for (const auto &[Class, Part] : Parts)
         SetPower(Class->GetDefaultObject(), Part);
+    if (Railcar)
+        Set<FFloatInterval>(Railcar->GetDefaultObject(), AFGLocomotive::StaticClass(), TEXT("mPowerConsumption"), RailcarPower());
     for (TActorIterator<AFGLocomotive> It(World); It; ++It)
+        if (IsRailcar(*It))
+            Set<FFloatInterval>(*It, AFGLocomotive::StaticClass(), TEXT("mPowerConsumption"), RailcarPower());
+        else
         if (const FHypertrainsPart *Part = HypertrainsPartOf(*It))
             SetPower(*It, *Part); // asks for it anew every tick
     for (TActorIterator<AFGBuildableTrainPlatform> It(World); It; ++It)
@@ -261,6 +271,7 @@ void InstallHooks()
     if (!WITH_EDITOR && !std::exchange(bHooked, true))
     {
         HookSweep();
+        HookRailcar();
         // A building pushes and pulls at most 600 m³ a minute at each pipe port. Ours do as much as a Hyperpipe Flux carries: the game's own
         // push and pull with their time scaled up, what the pipe and the platform have room for still caps them (as Hypermachines).
         const UFGFactorySettings *Settings = UFGFactorySettings::Get();
@@ -330,6 +341,50 @@ FWords WordsOf(EHypertrainsKind Kind, int32 Tier)
         return {Named(NSLOCTEXT("Hypertrains", "StationFlux", "Hyper Train Station Flux"), NSLOCTEXT("Hypertrains", "Station", "Hyper Train Station Mk.{0}")),
                 NSLOCTEXT("Hypertrains", "StationInfo", "Use it to make routes that several trains can share, with stock targets and a load to wait for. Vanilla trains and stations can be on them too. Goes where a vanilla station goes, or build it over one.")};
     }
+}
+
+/** The Railcar comes with the first tier. */
+void SetUpRailcar(UHypertrainsUnlock *Unlock)
+{
+    const FHypertrainsKind &Kind = KindRows[int32(EHypertrainsKind::Locomotive)];
+    UClass *Class = Load(TEXT("BP_HyperRailcar")), *Descriptor = Load(TEXT("Desc_HyperRailcar")), *Recipe = Load(TEXT("Recipe_HyperRailcar")), *Game = Vanilla(Kind.Game),
+           *Wagon = Vanilla(KindRows[int32(EHypertrainsKind::FreightCar)].Game);
+    if (!Class || !Descriptor || !Recipe || !Game || !Wagon || !Unlock || Class->GetSuperClass() != Game)
+    {
+        UE_LOG(LogHypertrains, Error, TEXT("Could not load the Railcar; it cannot be built"));
+        return;
+    }
+    for (UClass *Each : {Class, Descriptor, Recipe})
+        Each->AddToRoot();
+    Railcar = Class;
+    const FText Name = NSLOCTEXT("Hypertrains", "Railcar", "Hyper Railcar"),
+                Info = FText::Format(NSLOCTEXT("Hypertrains", "RailcarInfo", "Seats four and reaches {0} km/h on straight track. Use it to drive, or to ride along when someone else is driving. Needs a powered track. With a timetable it drives "
+                                                                          "itself, and turns round where it stands when the next station is behind it."),
+                                     FText::AsNumber(int32(RailcarRow.Kmh)));
+    auto *Car = CastChecked<AFGLocomotive>(Class->GetDefaultObject());
+    SetVehicle(Car, CastChecked<AFGRailroadVehicle>(Game->GetDefaultObject()), RailcarRow, Name, Info);
+    UObject *Movement = Car->GetRailroadVehicleMovementComponent();
+    Set<float>(Movement, UFGRailroadVehicleMovementComponent::StaticClass(), TEXT("mMass"), RailcarKg);
+    if (const float *Drag = Field<float>(CastChecked<AFGRailroadVehicle>(Game->GetDefaultObject())->GetRailroadVehicleMovementComponent(), UFGRailroadVehicleMovementComponent::StaticClass(), TEXT("mDragCoefficient")))
+        Set<float>(Movement, UFGRailroadVehicleMovementComponent::StaticClass(), TEXT("mDragCoefficient"), *Drag * RailcarDrag);
+    if (auto *Pull = Field<FRuntimeFloatCurve>(Movement, UFGLocomotiveMovementComponent::StaticClass(), TEXT("mTractiveEffortCurve")))
+    {
+        float Least, Most;
+        Pull->EditorCurveData.GetValueRange(Least, Most);
+        for (FRichCurveKey &Key : Pull->EditorCurveData.Keys)
+        {
+            Key.Value = Most;
+            Key.ArriveTangent = Key.LeaveTangent = 0.f;
+        }
+    }
+    Set<FFloatInterval>(Car, AFGLocomotive::StaticClass(), TEXT("mPowerConsumption"), RailcarPower());
+    DressRailcar(Car, CastChecked<AFGRailroadVehicle>(Wagon->GetDefaultObject()));
+    auto *Shown = Descriptor->GetDefaultObject<UHypertrainsVehicleDescriptor>();
+    Shown->Setup(Class, Name, Info);
+    CopyMenu(Shown, Vanilla(Kind.GameDescriptor));
+    HyperCosts::Add(Recipe, Items({{TEXT("ModularFrame"), 10}, {TEXT("Motor"), 10}, {TEXT("SteelPlate"), 50}}));
+    Recipe->GetDefaultObject<UHypertrainsRecipe>()->Setup(Descriptor, Items({{TEXT("ModularFrameHeavy"), 10}, {TEXT("Computer"), 10}, {TEXT("Motor"), 20}, {TEXT("AluminumCasing"), 50}}));
+    Unlock->Add(Recipe);
 }
 
 void SetUp()
@@ -450,6 +505,7 @@ void SetUp()
     }
     else
         UE_LOG(LogHypertrains, Error, TEXT("Could not load the Train Console; it cannot be built"));
+    SetUpRailcar(First ? Cast<UHypertrainsUnlock>(UFGSchematic::GetUnlocks(First)[0]) : nullptr);
     UE_LOG(LogHypertrains, Display, TEXT("%d Hypertrains parts set up"), Parts.Num());
 }
 
@@ -503,12 +559,16 @@ void PlaceAll(bool bInTab)
         for (int32 Tier = 0; Tier < HypertrainsTiers; ++Tier)
             Place(FString(KindRows[Kind].Name) + TierRows[Tier].Suffix, KindRows[Kind].GameDescriptor, KindRows[Kind].bVehicle, 10.f * (EHypertrainsKind(Kind) == EHypertrainsKind::Station ? 0 : Kind + 1) + Tier);
     Place(TEXT("HyperTrainConsole"), KindRows[int32(EHypertrainsKind::Station)].GameDescriptor, false, 99.f);
+    Place(TEXT("HyperRailcar"), KindRows[int32(EHypertrainsKind::Locomotive)].GameDescriptor, true, 98.f);
 }
 } // namespace
 
 const FHypertrainsPart *HypertrainsPartOf(const UObject *Thing) { return Thing ? Parts.Find(Thing->GetClass()) : nullptr; }
+bool IsRailcar(const UObject *Thing) { return Thing && Railcar && Thing->IsA(Railcar); }
 int32 HypertrainsKindOf(const AActor *Thing)
 {
+    if (IsRailcar(Thing)) // or a locomotive could be built over it
+        return INDEX_NONE;
     static const TArray<UClass *> Games = [] {
         TArray<UClass *> Found;
         for (const FHypertrainsKind &Kind : KindRows)

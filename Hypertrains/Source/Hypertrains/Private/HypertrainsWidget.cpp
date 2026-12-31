@@ -202,6 +202,7 @@ void UHypertrainsWindow::Open(int32 Route)
     const FHypertrainsRoute *Found = Subsystem ? Subsystem->Find(Route) : nullptr;
     Edited = Found ? *Found : FHypertrainsRoute();
     bDirty = false;
+    NewUntil = 0.;
     Joining.Reset();
     Show(false);
 }
@@ -510,6 +511,11 @@ void UHypertrainsWindow::NativeTick(const FGeometry &Geometry, float DeltaSecond
 
 FReply UHypertrainsWindow::Save()
 {
+    // A new route has no number until the server answers: a second press before that would make it twice.
+    if (const double Now = FPlatformTime::Seconds(); !Edited.Id && Now < NewUntil)
+        return FReply::Handled();
+    else if (!Edited.Id)
+        NewUntil = Now + 3.;
     if (auto *To = Remote())
     {
         To->Server_SaveRoute(Edited);

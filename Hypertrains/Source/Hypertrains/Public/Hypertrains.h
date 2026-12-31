@@ -288,6 +288,8 @@ class HYPERTRAINS_API AHypertrainsSubsystem : public AModSubsystem, public IFGSa
 
     /** How far each train looked ahead for its stop when last set (HypertrainsGame::IsMixed). */
     TMap<TWeakObjectPtr<AFGTrain>, float> Ahead;
+    /** When a Railcar last turned round for the station it is still trying to reach. */
+    TMap<TWeakObjectPtr<AFGTrain>, TPair<double, int32>> Turned; // when, and how often without a way found
     TMap<TWeakObjectPtr<const AFGBuildableRailroadStation>, FFlow> Flows;
     /** What was in each freight car of a docked train when last counted. */
     TMap<TWeakObjectPtr<const AActor>, double> Held;
@@ -390,7 +392,7 @@ class HYPERTRAINS_API UHypertrainsWindow : public UFGInteractWidget
     TArray<int32> Joining;
     /** What the lists were drawn from. */
     FString SeenRoutes, SeenTrains;
-    double NextLook = 0.;
+    double NextLook = 0., NewUntil = 0.;
     TSharedPtr<class SBox> ContentRoot, Tab;
     TSharedPtr<class SVerticalBox> RouteList, StopList, StationList, TrainList;
     TSharedPtr<class SEditableTextBox> NameField, SearchField;

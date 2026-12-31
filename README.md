@@ -31,7 +31,7 @@ The slowest vehicle sets a train's top speed, freight cars included. Any mix of 
 
 **Upgrading.** Aim a Hyper part at a vanilla one, or another tier, and build it right there. Contents, name, connections, couplings and timetable stay. Stop the train first, away from its platforms.
 
-Every part wears lights in its tier's colour, more of them on each tier. Mk.4 locomotives and up also have thrusters on the roof.
+Every part wears lights in its tier's colour, more of them on each tier. Mk.4 locomotives and up also have a turbine on the roof, and from Mk.5 an engine on each side.
 
 ![Hyper Freight Platforms Mk.1 to Mk.6 and the Flux, and a Hyper Fluid Freight Platform](docs/media/lineup-platforms.png)
 
@@ -60,6 +60,18 @@ A route is a list of stops that one or more trains share. Trains without a route
 
 The **Trains** tab lists every train with its status, next stop, load, route and problems: no power, no path, derailed, or waiting long at a signal. Any Hyper station has it, and so does the **Train Console**, a desk you can put anywhere, such as a command room. It comes with Mk.1, and [Hypermonitors](https://github.com/josh-tf/hypermonitors)' screens fit above and behind it.
 
+## Railcar
+
+![The Hyper Railcar, a low orange car with a sloped nose](docs/media/render-HyperRailcar.png)
+
+The **Hyper Railcar** is a fast car for four people, on the same track as your trains. It comes with Mk.1.
+
+- **Get in** with the interact key. The first one in drives, the next three ride along.
+- **Drive** it as you would a locomotive: up to 1,000 km/h on long straights, for at most 200 MW. The Flux locomotive reaches 600.
+- **Or give it a timetable** in a station's menu, and it drives itself. At a dead end it turns round where it stands, so it needs no loop.
+- It obeys signals, so a slow freight train ahead holds it up. Its own track avoids that.
+- A station at a dead end has to face outwards, as trains enter one from one side only.
+
 ## Costs
 
 | Tier | Station or locomotive | Research |
@@ -72,7 +84,7 @@ The **Trains** tab lists every train with its status, next stop, load, route and
 | Mk.6 | 25 Fused Modular Frame, 50 Dark Matter Crystal, 5 Singularity Cell, 5 Neural-Quantum Processor, 5 Superposition Oscillator | 100 Singularity Cell, 100 Neural-Quantum Processor, 100 Superposition Oscillator, 250 Fused Modular Frame |
 | Flux | 25 Fused Modular Frame, 100 Dark Matter Crystal, 10 Singularity Cell, 10 Neural-Quantum Processor, 10 Superposition Oscillator | 200 Singularity Cell, 200 Neural-Quantum Processor, 500 Dark Matter Crystal, 200 Superposition Oscillator |
 
-A freight car or platform costs half of that, rounded up. Each research unlocks that tier's five parts, and leads to the next. The Train Console costs 2 Computer, 20 Steel Beam and 50 Cable.
+A freight car or platform costs half of that, rounded up. Each research unlocks that tier's five parts, and leads to the next. The Train Console costs 2 Computer, 20 Steel Beam and 50 Cable. The Railcar costs 10 Heavy Modular Frame, 10 Computer, 20 Motor and 50 Aluminum Casing, or 10 Modular Frame, 10 Motor and 50 Steel Beam with early game costs.
 
 **Costs.** Each save has a **Research and build costs** setting, under pause menu > **Mod Savegame Settings**. It applies straight away, to every player:
 
@@ -161,6 +173,6 @@ It needs the Satisfactory modding toolchain and makes the release zips in `dist/
 
 ## Credits
 
-The lights, thrusters and the console are made for this mod; the rest is the game's own trains and stations. Satisfactory and FICSIT belong to Coffee Stain.
+The lights, engines, the console and the Railcar's body are made for this mod; the rest is the game's own trains and stations. Satisfactory and FICSIT belong to Coffee Stain.
 
 [MIT](LICENSE)

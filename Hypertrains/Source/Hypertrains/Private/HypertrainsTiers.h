@@ -43,6 +43,8 @@ const FHypertrainsPart *HypertrainsPartOf(const UObject *Thing);
 
 /** Which kind a part is, the game's and other mods' children of it too; INDEX_NONE for anything else. */
 int32 HypertrainsKindOf(const AActor *Thing);
+/** Our fast car for people: one of its own, in no tier. */
+bool IsRailcar(const UObject *Thing);
 /** The power and collision settings of this world. */
 void HypertrainsSyncSettings(UWorld *World);
 
@@ -81,6 +83,15 @@ float ShareOf(const AFGBuildableTrainPlatformCargo &Platform);
 float ShareOf(const AFGTrain &Train);
 /** A train of parts that run at different speeds has to look further ahead for its stop (docs/design.md, "Tiers"). */
 bool IsMixed(const AFGTrain &Train);
+
+// HypertrainsRailcar.cpp
+void HookRailcar();
+/** Everything of the Railcar's class but its numbers. */
+void DressRailcar(AFGRailroadVehicle *Car, const AFGRailroadVehicle *Wagon);
+/** Server: it stands there because its next station can only be reached the other way. */
+bool NeedsTurn(const AFGTrain &Train);
+/** Server: a train of one vehicle turns round where it stands. */
+void TurnRound(AFGTrain &Train);
 
 // HypertrainsUpgrade.cpp: server, a part built over Old, just before the build gun dismantles Old.
 /** Before New begins play: the track, neighbours and station name become New's. */

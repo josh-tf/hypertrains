@@ -181,6 +181,16 @@ msgid "How much power this mod's trains, stations and platforms draw in this sav
 msgstr "Cuánta energía consumen los trenes, estaciones y plataformas de este mod en esta partida, respecto a sus valores normales. Se aplica al momento y a todos los jugadores.\n\nAl 0 % no consumen casi nada, pero siguen necesitando una línea eléctrica."
 
 #: Hypertrains.cpp
+msgctxt "Hypertrains,Railcar"
+msgid "Hyper Railcar"
+msgstr "Hyper Railcar"
+
+#: Hypertrains.cpp
+msgctxt "Hypertrains,RailcarInfo"
+msgid "Seats four and reaches {0} km/h on straight track. Use it to drive, or to ride along when someone else is driving. Needs a powered track. With a timetable it drives itself, and turns round where it stands when the next station is behind it."
+msgstr "Tiene cuatro asientos y alcanza {0} km/h en vía recta. Úsalo para conducir, o para ir de pasajero si ya conduce otra persona. Necesita una vía con electricidad. Con un horario se conduce solo, y da la vuelta en el sitio cuando la siguiente estación queda detrás."
+
+#: Hypertrains.cpp
 msgctxt "Hypertrains,Research"
 msgid "Hypertrains Mk.{0}"
 msgstr "Hypertrains Mk.{0}"

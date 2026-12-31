@@ -27,6 +27,9 @@
 #include "FGTrainPlatformConnection.h"
 #include "FGTrainStationIdentifier.h"
 #include "HAL/PlatformProcess.h"
+#include "HypertrainsRailcar.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Modules/ModuleManager.h"
 #include "TimerManager.h"
 
@@ -345,7 +348,11 @@ struct FHypertrainsSelfTest
                     Train.bMoved = true;
                 }
                 const AStation *Docked = Is->IsDocked() ? Is->mDockedAtStation.Get() : nullptr;
-                if (Docked && Train.bMoved)
+                if (R.Name == TEXT("railcar") && Kmh < .1) // nothing to load, so its dock is over within a frame: where it stands tells
+                    for (int32 I = 0; I < R.Stations.Num(); ++I)
+                        if (FVector::Dist2D(Is->mConsistData.Vehicles[0]->GetActorLocation(), R.Stations[I]->GetActorLocation()) < 100. && (Train.Visits.IsEmpty() || Train.Visits.Last() != I))
+                            Train.Visits.Add(I);
+                if (Docked && Train.bMoved && R.Name != TEXT("railcar"))
                 {
                     Train.bMoved = false;
                     Train.Visits.Add(R.Stations.IndexOfByPredicate([Docked](const TWeakObjectPtr<AStation> &S) { return S.Get() == Docked; }));
@@ -583,7 +590,7 @@ struct FHypertrainsSelfTest
 
     static void Build()
     {
-        HyperCosts::Test(Store->GetWorld(), CostsKey, HypertrainsKinds * HypertrainsTiers + HypertrainsTiers + 1, [](bool bPass, const FString &What) { Check(TEXT("costs setting"), bPass, What); });
+        HyperCosts::Test(Store->GetWorld(), CostsKey, HypertrainsKinds * HypertrainsTiers + HypertrainsTiers + 2, [](bool bPass, const FString &What) { Check(TEXT("costs setting"), bPass, What); });
         Menu();
         const auto Make = [](const TCHAR *Name, int32 Tier, int32 Cars, TArray<bool> Near, TArray<bool> Far, TFunctionRef<void(FRig &)> More = [](FRig &) {}) {
             FRig R;
@@ -614,11 +621,13 @@ struct FHypertrainsSelfTest
         Make(TEXT("pipes"), Flux, 1, {true}, {false}, [](FRig &R) { R.TrainCount = 0, R.bFluid = true; });
         Make(TEXT("smart"), Mk6, 1, {true}, {false}); // Smart Trains' own, idle without it
         Make(TEXT("ghosts"), Mk6, 1, {true}, {false}, [](FRig &R) { R.Run = 60000.f, R.TrainCount = 2; });
+        LayRailcar();
         UE_LOG(LogHypertrains, Display, TEXT("Self-test: %d loops built"), Rigs.Num());
 
         Later(5.f, [] {
             for (const TUniquePtr<FRig> &R : Rigs)
                 PutTrains(*R);
+            PutRailcars();
         });
         Later(7.f, [] {
             Began = Store->GetWorld()->GetTimeSeconds();
@@ -629,6 +638,7 @@ struct FHypertrainsSelfTest
             }
             Settings();
             Go();
+            RideRailcar();
             Others(false);
         });
         Later(30.f, [] {
@@ -775,7 +785,7 @@ struct FHypertrainsSelfTest
             int32 OnRoutes = 0;
             for (const FHypertrainsTrainInfo &Each : All)
                 OnRoutes += Each.Route != 0 && Store->TrainOf(Each.Id) != nullptr;
-            Check(TEXT("trains window"), All.Num() == Rigs.Num() + 1 && OnRoutes > 20, FString::Printf(TEXT("%d trains listed, %d on routes"), All.Num(), OnRoutes));
+            Check(TEXT("trains window"), All.Num() == Rigs.Num() + 2 && OnRoutes > 20, FString::Printf(TEXT("%d trains listed, %d on routes"), All.Num(), OnRoutes));
         });
         Input(Named(TEXT("turns")));
     }
@@ -1274,6 +1284,226 @@ struct FHypertrainsSelfTest
         });
     }
 
+    // --- The Railcar -----------------------------------------------------------------------------------------------------
+
+    struct FPerson
+    {
+        TWeakObjectPtr<AFGCharacterPlayer> Who;
+        FVector Sat = FVector::ZeroVector;
+    };
+    static inline TArray<FPerson> People;
+    static inline TWeakObjectPtr<AFGLocomotive> Spare;
+    static AFGLocomotive *RailcarOf() { return Cast<AFGLocomotive>(Named(TEXT("railcar")).Trains[0].Is->GetFirstVehicle()); }
+    /** 3 km of straight track with a station at each dead end, facing outwards; and a short track for one to be dismantled on. */
+    static void LayRailcar()
+    {
+        UWorld *World = Store->GetWorld();
+        FRig &R = *Rigs.Add_GetRef(MakeUnique<FRig>());
+        R.Name = TEXT("railcar"), R.Cars = 0, R.TrainCount = 0;
+        constexpr float Run = 300000.f;
+        const FVector From(-Run / 2, -300000, Sky), East(1, 0, 0);
+        Straight(R, World, From, East, Run);
+        const int32 Last = R.Tracks.Num() - 1;
+        for (int32 I = 0; I < Last; ++I)
+            R.Tracks[I]->GetConnection(1)->AddConnection(R.Tracks[I + 1]->GetConnection(0));
+        Stop(R, World, From + East * Run, East, true);
+        Stop(R, World, From, -East, true);
+        R.Tracks[Last]->GetConnection(1)->AddConnection(R.Tracks[Last + 1]->GetConnection(0));
+        R.Tracks[0]->GetConnection(0)->AddConnection(R.Tracks[Last + 2]->GetConnection(0));
+        auto *Power = R.Stations[0]->FindComponentByClass<UFGPowerConnectionComponent>();
+        Power->AddHiddenConnection(R.Stations[1]->FindComponentByClass<UFGPowerConnectionComponent>());
+        if (Power->GetPowerInfo())
+            Power->GetPowerInfo()->SetBaseProduction(1e6);
+        R.Tracks.Add(Track(World, From + FVector(0, -20000, 0), East * 10000, From + FVector(10000, -20000, 0), East * 10000, false));
+    }
+    static AFGLocomotive *PutRailcar(ATrack *On)
+    {
+        FVector At, Dir;
+        const FRailroadTrackPosition Position(On, 5000, 1.f);
+        On->GetWorldLocationAndDirectionAtPosition(Position, At, Dir);
+        const FTransform Where(Dir.Rotation(), At);
+        auto *Is = Store->GetWorld()->SpawnActorDeferred<AFGLocomotive>(Railcar, Where, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+        Is->SetTrackPosition(Position);
+        Is->FinishSpawning(Where);
+        return Is;
+    }
+    static void PutRailcars()
+    {
+        FRig &R = Named(TEXT("railcar"));
+        AFGTrain *Train = PutRailcar(R.Tracks[0])->GetTrain();
+        Train->SetTrainName(FText::FromString(TEXT("railcar|0")));
+        R.Trains.AddDefaulted_GetRef().Is = Train;
+        Spare = PutRailcar(R.Tracks.Last());
+    }
+    static int32 SeatsOf(const AActor *Car, bool bFree = false)
+    {
+        int32 Count = 0;
+        for (TActorIterator<AHypertrainsSeat> It(Store->GetWorld()); It; ++It)
+            Count += It->GetAttachParentActor() == Car && !(bFree && It->GetDriver());
+        return Count;
+    }
+    static void RailcarParts(const FString &Name)
+    {
+        AFGLocomotive *Car = RailcarOf();
+        const USkeletalMeshComponent *Mesh = Car->GetMesh();
+        const UStaticMeshComponent *Cabin = nullptr, *Far = nullptr;
+        TInlineComponentArray<UStaticMeshComponent *> Meshes(Car);
+        for (const UStaticMeshComponent *Each : Meshes)
+            if (Each->GetName().StartsWith(TEXT("HypertrainsParts")))
+                Cabin = Each;
+            else if (Each->GetName().StartsWith(TEXT("SM_Locomotive_LOD")))
+                Far = Each;
+        // The game only simulates a vehicle nobody is near, without its collision. As when someone comes near:
+        Car->SetSimulated(false);
+        const FTransform At = Car->GetActorTransform();
+        FHitResult Hit;
+        Store->GetWorld()->LineTraceSingleByChannel(Hit, At.TransformPosition(FVector(0, 900, 450)), At.TransformPosition(FVector(0, 0, 450)), ECC_Pawn);
+        Check(Name + TEXT(" parts"), GetNameSafe(Mesh->GetSkeletalMeshAsset()) == TEXT("SK_Freight_Wagon") && Mesh->GetBoneIndex(TEXT("wheelbase_front")) >= 0 && GetNameSafe(Mesh->AnimClass).StartsWith(TEXT("BPA_Locomotive")) &&
+                                         Cabin && Cabin->GetStaticMesh() && Cabin->GetStaticMesh()->GetName() == TEXT("SM_HyperRailcar") && Far && !Far->GetStaticMesh() && Hit.GetComponent() == Cabin && SeatsOf(Car) == 3,
+              FString::Printf(TEXT("%s, %s, cabin %s, far off %s, from the side one hits %s, %d seats"), *GetNameSafe(Mesh->GetSkeletalMeshAsset()), *GetNameSafe(Mesh->AnimClass), *GetNameSafe(Cabin ? Cabin->GetStaticMesh() : nullptr),
+                              *GetNameSafe(Far ? Far->GetStaticMesh() : nullptr), *GetNameSafe(Hit.GetComponent()), SeatsOf(Car)));
+        const UObject *Movement = Car->GetRailroadVehicleMovementComponent();
+        const float Kg = *Field<float>(Movement, UFGRailroadVehicleMovementComponent::StaticClass(), TEXT("mMass")), Draw = Car->GetPowerInfo() ? Car->GetPowerInfo()->GetMaximumTargetConsumption() : -1.f;
+        const auto *Pull = Field<FRuntimeFloatCurve>(Movement, UFGLocomotiveMovementComponent::StaticClass(), TEXT("mTractiveEffortCurve"))->GetRichCurveConst();
+        Check(Name + TEXT(" numbers"), Kg == RailcarKg && Pull->Eval(0.f) > 0.f && FMath::IsNearlyEqual(Pull->Eval(0.f), Pull->Eval(400.f), .01f) && HypertrainsKindOf(Car) == INDEX_NONE,
+              FString::Printf(TEXT("%.0f kg, pull %g and %g, up to %.0f MW"), Kg, Pull->Eval(0.f), Pull->Eval(400.f), Draw));
+    }
+    static AFGCharacterPlayer *Person(const AActor *Near, int32 I)
+    {
+        UWorld *World = Store->GetWorld();
+        FActorSpawnParameters Always;
+        Always.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+        auto *Who = World->SpawnActor<AFGCharacterPlayer>(LoadClass<AFGCharacterPlayer>(nullptr, TEXT("/Game/FactoryGame/Character/Player/Char_Player.Char_Player_C")),
+                                                          FTransform(Near->GetActorLocation() + FVector(I * 200, 600, 300)), Always);
+        World->SpawnActor<AFGPlayerController>(World->GetAuthGameMode()->PlayerControllerClass, Always)->Possess(Who);
+        return Who;
+    }
+    static void Gone(AFGCharacterPlayer *Who)
+    {
+        if (AController *Controller = Who->GetController())
+        {
+            Controller->UnPossess();
+            Controller->Destroy();
+        }
+        Who->Destroy();
+    }
+    static UClass *Asks(AFGLocomotive *Car, AFGCharacterPlayer *Who)
+    {
+        FUseState State;
+        IFGUseableInterface::Execute_UpdateUseState(Car, Who, Car->GetActorLocation(), Car->GetMesh(), State);
+        return State.GetState();
+    }
+    /** Looks at the car and presses Use, as the game does it. */
+    static FString Use(AFGLocomotive *Car, AFGCharacterPlayer *Who)
+    {
+        FUseState State;
+        IFGUseableInterface::Execute_UpdateUseState(Car, Who, Car->GetActorLocation(), Car->GetMesh(), State);
+        const FString Text = GetNameSafe(State.GetState()) + TEXT(" '") + IFGUseableInterface::Execute_GetLookAtDecription(Car, Who, State).ToString() + TEXT("'");
+        IFGUseableInterface::Execute_OnUse(Car, Who, State);
+        return Text;
+    }
+    static FString Free(const AActor *Car, AFGCharacterPlayer *Who, bool &bFree)
+    {
+        const FVector At = Car->GetActorTransform().InverseTransformPosition(Who->GetActorLocation());
+        const bool bIs = !Who->GetAttachParentActor() && Who->GetController() && Who->GetActorEnableCollision() && Who->GetCharacterMovement()->MovementMode != MOVE_None && At.Size() < 1500;
+        bFree &= bIs;
+        return FString::Printf(TEXT(" [free %d at %s]"), bIs, *At.ToCompactString());
+    }
+    static void RideRailcar()
+    {
+        RailcarParts(TEXT("railcar"));
+        AFGLocomotive *Car = RailcarOf();
+        FString Seen;
+        bool bAsked = true;
+        for (int32 I = 0; I < 5; ++I) // the fifth finds it full
+        {
+            FPerson &P = People.AddDefaulted_GetRef();
+            P.Who = Person(Car, I);
+            bAsked &= Asks(Car, P.Who.Get()) == (!I ? UFGUseState_Valid::StaticClass() : I < 4 ? UFGUseState_VehicleHasDriver::StaticClass() : UFGUseState_VehicleOccupied::StaticClass());
+            Seen += FString::Printf(TEXT(" [%s"), *Use(Car, P.Who.Get()));
+            P.Sat = Car->GetActorTransform().InverseTransformPosition(P.Who->GetActorLocation());
+            Seen += FString::Printf(TEXT(" sits at %s]"), *P.Sat.ToCompactString());
+        }
+        const auto Aboard = [Car] {
+            int32 Count = 0;
+            for (const FPerson &P : People)
+                Count += P.Who->GetAttachParentActor() && P.Who->GetActorTransform().GetRelativeTransform(Car->GetActorTransform()).GetLocation().Equals(P.Sat, 5.);
+            return Count;
+        };
+        // What a player needs to see the driver sit, and to look around and get out as a passenger.
+        int32 Keyed = 0;
+        for (TActorIterator<AHypertrainsSeat> It(Store->GetWorld()); It; ++It)
+            Keyed += It->GetAttachParentActor() == Car && It->GetDriverSeatAnimation() && *Field<TObjectPtr<UInputMappingContext>>(*It, AFGDriveablePawn::StaticClass(), TEXT("mMappingContext")) &&
+                     *Field<TObjectPtr<UInputAction>>(*It, AHypertrainsSeat::StaticClass(), TEXT("LookAction"));
+        Check(TEXT("railcar keys and poses"), Keyed == 3 && Car->IsDriverVisible() && Car->GetDriverSeatAnimation(), FString::Printf(TEXT("%d of 3 seats, driver %s and %s"), Keyed, Car->IsDriverVisible() ? TEXT("seen") : TEXT("hidden"), *GetNameSafe(Car->GetDriverSeatAnimation())));
+        Check(TEXT("railcar seats four"), bAsked && Aboard() == 4 && Car->GetDriver() == People[0].Who.Get() && !SeatsOf(Car, true) && People[0].Sat.Equals(FVector(297, 105, 480), 5.) && People[3].Sat.Equals(FVector(-103, -105, 480), 5.), Seen);
+        FRig &R = Named(TEXT("railcar"));
+        AFGTrain *Train = R.Trains[0].Is.Get();
+        TArray<FTimeTableStop> Stops;
+        for (const auto &Station : R.Stations)
+        {
+            FTimeTableStop &Each = Stops.AddDefaulted_GetRef();
+            Each.Station = Station->GetStationIdentifier();
+            Each.DockingRuleSet.DockForDuration = 5.f;
+        }
+        (Train->HasTimeTable() ? Train->GetTimeTable() : Train->NewTimeTable())->SetStops(Stops);
+        Train->SetSelfDrivingEnabled(true);
+        Later(200.f, [&R, Car, Train, Aboard] {
+            Check(TEXT("railcar turns itself round"), R.Trains[0].Visits.Num() >= 3 && !R.Trains[0].bDerailed && R.Trains[0].Top > 200., State(R.Trains[0]));
+            Check(TEXT("railcar keeps everyone in their seat"), Aboard() == 4, FString::Printf(TEXT("%d of 4"), Aboard()));
+            bool bFree = true;
+            FString Where;
+            TArray<AFGDriveablePawn *> From = {Car};
+            for (TActorIterator<AHypertrainsSeat> It(Store->GetWorld()); It; ++It)
+                if (It->GetAttachParentActor() == Car)
+                    From.Add(*It);
+            for (AFGDriveablePawn *Each : From)
+            {
+                AFGCharacterPlayer *Who = Each->GetDriver();
+                bFree &= Who && Each->DriverLeave(false);
+                if (Who)
+                    Where += Free(Car, Who, bFree);
+            }
+            Check(TEXT("railcar lets everyone out beside it"), bFree && From.Num() == 4 && !Car->GetDriver(), Where);
+            // Two get in and leave the game. The next two get their seats, and are still there in the save.
+            const auto Who = [](int32 I) { return People[I].Who.Get(); };
+            for (int32 I = 0; I < 2; ++I)
+                Use(Car, Who(I));
+            const bool bSat = Car->GetDriver() == Who(0) && Who(1)->GetAttachParentActor();
+            for (int32 I = 0; I < 2; ++I)
+                if (const AFGDriveablePawn *In = Who(I)->GetDrivenVehicle(); In && In->GetController()) // whoever sits somewhere controls that
+                    In->GetController()->UnPossess();
+            for (int32 I = 2; I < 4; ++I)
+                Use(Car, Who(I));
+            Check(TEXT("railcar gives away the seats of who left the game"), bSat && Car->GetDriver() == Who(2) && Who(3)->GetAttachParentActor() && !Who(0)->GetAttachParentActor() && !Who(1)->GetAttachParentActor() && SeatsOf(Car, true) == 2,
+                  FString::Printf(TEXT("sat %d, driver %s, %d seats free"), bSat, *GetNameSafe(Car->GetDriver()), SeatsOf(Car, true)));
+            for (int32 I : {0, 1, 4})
+                Gone(Who(I));
+            People.Reset();
+        });
+        // Taken apart with people in it.
+        Later(10.f, [] {
+            AFGLocomotive *Is = Spare.Get();
+            TArray<AFGCharacterPlayer *> Two = {Person(Is, 0), Person(Is, 1)};
+            for (AFGCharacterPlayer *Who : Two)
+                Use(Is, Who);
+            const FVector Stood = Is->GetActorLocation();
+            const int32 Free = SeatsOf(Is, true);
+            IFGDismantleInterface::Execute_Dismantle(Is);
+            Later(1.f, [Two, Stood, Free] {
+                FString Where;
+                int32 Out = 0;
+                for (AFGCharacterPlayer *Who : Two)
+                {
+                    Out += IsValid(Who) && !Who->GetAttachParentActor() && FVector::Dist(Who->GetActorLocation(), Stood) < 3000;
+                    Where += FString::Printf(TEXT(" %.0f cm away"), FVector::Dist(Who->GetActorLocation(), Stood));
+                    Gone(Who);
+                }
+                Check(TEXT("railcar dismantled with people aboard"), Free == 2 && Out == 2 && !Spare.IsValid() && SeatsOf(nullptr) == 0, FString::Printf(TEXT("%d seats were free;%s; %d seats left behind"), Free, *Where, SeatsOf(nullptr)));
+            });
+        });
+    }
+
     // --- After a reload --------------------------------------------------------------------------------------------------
 
     static void Loaded()
@@ -1312,7 +1542,7 @@ struct FHypertrainsSelfTest
             OnRoutes += Route.Trains.Num();
         for (TActorIterator<AFGRailroadVehicle> It(Store->GetWorld()); It; ++It)
             Vehicles += HypertrainsPartOf(*It) != nullptr;
-        Check(TEXT("loaded: loops"), Rigs.Num() == 27 && Vehicles > 50, FString::Printf(TEXT("%d loops, %d Hyper vehicles"), Rigs.Num(), Vehicles));
+        Check(TEXT("loaded: loops"), Rigs.Num() == 28 && Vehicles > 50, FString::Printf(TEXT("%d loops, %d Hyper vehicles"), Rigs.Num(), Vehicles));
         Check(TEXT("loaded: routes"), Store->Routes.Num() == 23 && OnRoutes == 24, FString::Printf(TEXT("%d routes, %d trains on them"), Store->Routes.Num(), OnRoutes));
         for (int32 Tier = 0; Tier < HypertrainsTiers; ++Tier)
         {
@@ -1330,6 +1560,19 @@ struct FHypertrainsSelfTest
         Check(TEXT("loaded: console"), Desks == (Has(TEXT("Hypermonitors")) ? 3 : 1), FString::Printf(TEXT("%d"), Desks));
         Check(TEXT("loaded: no collisions setting"), bNoCollisions, TEXT("still on"));
         Others(true);
+        RailcarParts(TEXT("loaded: railcar"));
+        if (const AFGLocomotive *Car = RailcarOf())
+        {
+            FString Where;
+            for (TActorIterator<AHypertrainsSeat> It(Store->GetWorld()); It; ++It)
+                if (It->GetDriver())
+                    Where += TEXT(" passenger at ") + Car->GetActorTransform().InverseTransformPosition(It->GetDriver()->GetActorLocation()).ToCompactString();
+            Check(TEXT("loaded: railcar has its people"), Car->GetDriver() && Car->GetDriver()->GetAttachParentActor() && SeatsOf(Car, true) == 2 && Where.Contains(TEXT("X=297")), FString::Printf(TEXT("driver %s,%s"), *GetNameSafe(Car->GetDriver()), *Where));
+        }
+        Later(150.f, [] {
+            const FTrain &Train = Named(TEXT("railcar")).Trains[0];
+            Check(TEXT("loaded: railcar shuttles"), Train.Visits.Num() >= 2 && !Train.bDerailed, State(Train));
+        });
         // Those that were waiting for stock have room again, as every stop is tended now.
         Later(200.f, [] {
             for (const TCHAR *Name : {TEXT("Mk1"), TEXT("Mk2"), TEXT("Mk3"), TEXT("Mk4"), TEXT("Mk5"), TEXT("Mk6"), TEXT("Flux"), TEXT("fluid"), TEXT("mixed"), TEXT("vanilla"), TEXT("turns"), TEXT("lowest"), TEXT("stocked"), TEXT("load"), TEXT("wait"), TEXT("pool"),

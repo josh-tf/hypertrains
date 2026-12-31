@@ -178,7 +178,7 @@ bool HypertrainsGame::IsMixed(const AFGTrain &Train)
         const UFGRailroadVehicleMovementComponent *Movement = IsValid(Vehicle) ? Vehicle->GetRailroadVehicleMovementComponent() : nullptr;
         if (!Movement)
             continue;
-        bOurs |= HypertrainsPartOf(Vehicle) != nullptr;
+        bOurs |= HypertrainsPartOf(Vehicle) || IsRailcar(Vehicle);
         const float Top = Movement->GetMaxForwardSpeed();
         bMixed |= First >= 0.f && !FMath::IsNearlyEqual(First, Top);
         First = Top;
@@ -640,6 +640,7 @@ void AHypertrainsSubsystem::Tick(float DeltaSeconds)
                     It.RemoveCurrent();
         };
         Forget(Ahead);
+        Forget(Turned);
         Forget(Flows);
         Forget(Held);
     }
@@ -657,6 +658,16 @@ void AHypertrainsSubsystem::Tick(float DeltaSeconds)
     for (TActorIterator<AFGTrain> It(GetWorld()); It; ++It)
     {
         CountFlow(**It);
+        if (It->GetSelfDrivingError() == ESelfDrivingLocomotiveError::SDLE_NoError || !It->IsSelfDrivingEnabled())
+            Turned.Remove(*It);
+        else if (NeedsTurn(**It))
+            // Once, and back again if that didn't help. No more, or it would spin for a station that can't be reached at all.
+            if (auto &[Last, Times] = Turned.FindOrAdd(*It, {0., 0}); !Times || (Times == 1 && Now - Last > 30.))
+            {
+                TurnRound(**It);
+                Last = Now;
+                ++Times;
+            }
         float &Looks = It->mConsistData.MaxBrakeDistance;
         float &Was = Ahead.FindOrAdd(*It, -1.f);
         if (Looks == Was)
