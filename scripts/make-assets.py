@@ -11,7 +11,7 @@ from pathlib import Path
 import unreal
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from tiers import BUILDABLE, KINDS, TIERS  # noqa: E402
+from tiers import BUILDABLE, KINDS, TIERS
 
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 

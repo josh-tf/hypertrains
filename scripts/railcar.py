@@ -76,7 +76,6 @@ def helm(e):
     loft([[(e * x, y, z) for x, z in ((548, 424), (596, 424), (596, 434), (548, 434))] for y in (-150, 150)], 'rubber', 1)
     """The desk under each canopy: two lit screens, a yoke on the driver's side."""
     loft([[(e * x, y, z) for x, z in ((430, 350), (470, 350), (560, 400), (560, 430), (424, 462), (408, 448))] for y in (-194, 194)], "steel", 3)
-    top = lambda y: facing((e * 470, y, 451.6), (-e * .25, 0, 1))
     for y in (-105, 105):
         f = facing((e * 414, y, 474), (-e, 0, .62)); slab(f, cut(104, 46, 7), -5, 2, "steel", 1.5, cut(94, 36, 5)); slab(f, cut(95, 37, 5), -5, -.6, "glass", 0)
         for i, w in enumerate((60, 44, 52)): dash(f, (-w / 2, 9 - i * 9), (w / 2 - 6, 9 - i * 9), 2.6, "glow", .2)
