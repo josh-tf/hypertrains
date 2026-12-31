@@ -47,7 +47,7 @@ After a long, steep descent a train can stop hard at a station, as the game's ow
 
 ### My changes to a route are gone
 
-Press **Save** before you close the window or open **Station menu**. It doesn't ask.
+Press **Save** before you leave the window. It asks before it drops unsaved changes, but versions up to 0.2.0 don't.
 
 ### A station is missing from a route
 

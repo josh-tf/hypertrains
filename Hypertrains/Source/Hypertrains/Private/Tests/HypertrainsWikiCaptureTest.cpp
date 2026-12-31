@@ -114,6 +114,26 @@ bool FHypertrainsWikiCaptureTest::RunTest(const FString &)
         W.bDirty = true;
         W.Show(false);
     });
+    Shoot(TEXT("ui-route-unsaved"), Routes, Hub, [&](UHypertrainsWindow &W) {
+        W.bDirty = true;
+        W.Close();
+        W.Close(); // the same press, heard twice
+        TestFalse(TEXT("Asks before it drops changes"), W.bClosing);
+        W.AskedAt -= 1.;
+        W.StationMenu();
+        TestFalse(TEXT("Station menu asks for itself"), W.bClosing);
+    });
+    {
+        TStrongObjectPtr<UHypertrainsWindow> W(NewObject<UHypertrainsWindow>(World));
+        W->Close();
+        TestTrue(TEXT("Closes at once without changes"), W->bClosing);
+        W.Reset(NewObject<UHypertrainsWindow>(World));
+        W->bDirty = true;
+        W->Close();
+        W->AskedAt -= 1.;
+        W->Close();
+        TestTrue(TEXT("Closes when asked again"), W->bClosing);
+    }
     Shoot(TEXT("ui-trains"), UHypertrainsTrainsWindow::StaticClass(), nullptr);
 
     *Identifier = nullptr;
