@@ -375,8 +375,9 @@ class HYPERTRAINS_API UHypertrainsWindow : public UFGInteractWidget
     AFGBuildableRailroadStation *Here() const;
     void Show(bool bTrainsTab);
     void Open(int32 Route);
-    /** Asks before unsaved changes are dropped: true the second time. */
+    /** Asks before unsaved changes are dropped: true the second time. For: the route to open, or a way to leave. */
     bool MayDrop(int32 For);
+    static constexpr int32 LeavingWindow = MAX_int32 - 1, LeavingForMenu = MAX_int32 - 2;
     TSharedRef<SWidget> RoutesTab();
     TSharedRef<SWidget> TrainsTab();
     void FillRoutes();
@@ -385,7 +386,7 @@ class HYPERTRAINS_API UHypertrainsWindow : public UFGInteractWidget
     void FillTrains();
     FReply Save();
     FReply StationMenu();
-    FReply Close();
+    FReply Close(int32 For = LeavingWindow);
 
     UPROPERTY(Transient)
     FHypertrainsRoute Edited;
@@ -395,7 +396,7 @@ class HYPERTRAINS_API UHypertrainsWindow : public UFGInteractWidget
     TArray<int32> Joining;
     /** What the lists were drawn from. */
     FString SeenRoutes, SeenTrains;
-    double NextLook = 0., NewUntil = 0.;
+    double NextLook = 0., NewUntil = 0., AskedAt = 0.;
     TSharedPtr<class SBox> ContentRoot, Tab;
     TSharedPtr<class SVerticalBox> RouteList, StopList, StationList, TrainList;
     TSharedPtr<class SEditableTextBox> NameField, SearchField;

@@ -195,8 +195,12 @@ void UHypertrainsWindow::Show(bool bTrainsTab)
 
 bool UHypertrainsWindow::MayDrop(int32 For)
 {
-    if (!bDirty || Dropping == For)
+    // The first Esc can reach the window more than once, and that is not an answer.
+    const double Now = FPlatformTime::Seconds();
+    if (!bDirty || (Dropping == For && Now - AskedAt > .2))
         return true;
+    if (Dropping != For)
+        AskedAt = Now;
     Dropping = For;
     return false;
 }
@@ -538,16 +542,16 @@ FReply UHypertrainsWindow::StationMenu()
     const auto *Player = GetOwningPlayer();
     auto *HUD = Player ? Cast<AFGHUD>(Player->GetHUD()) : nullptr;
     UClass *Game = LoadClass<UFGInteractWidget>(nullptr, TEXT("/Game/FactoryGame/Buildable/Factory/Train/Station/Widget_TrainStationNew.Widget_TrainStationNew_C"));
-    Close();
-    if (HUD && Station && Game)
+    Close(LeavingForMenu);
+    if (bClosing && HUD && Station && Game)
         HUD->OpenInteractUI(Game, Station);
     return FReply::Handled();
 }
 
 // As the other Hyper mods close their windows: PopWidget is the teardown the game itself uses.
-FReply UHypertrainsWindow::Close()
+FReply UHypertrainsWindow::Close(int32 For)
 {
-    if (bClosing)
+    if (bClosing || !MayDrop(For))
         return FReply::Handled();
     bClosing = true;
     if (auto *Player = GetOwningPlayer())
@@ -565,7 +569,7 @@ FReply UHypertrainsWindow::NativeOnPreviewKeyDown(const FGeometry &Geometry, con
 {
     const FKey Pressed = Key.GetKey();
     if (Pressed == EKeys::Escape)
-        return Close();
+        return Key.IsRepeat() ? FReply::Handled() : Close();
     // Not while typing, where it's a letter, and not on repeat, so holding the press that opened the window doesn't shut it.
     if (!Key.IsRepeat() && !IsTyping() && UFGInputLibrary::GetAbbreviatedKeyName(Pressed).EqualTo(UseKey(GetOwningPlayer())))
         return Close();
@@ -575,7 +579,7 @@ FReply UHypertrainsWindow::NativeOnPreviewKeyDown(const FGeometry &Geometry, con
 FReply UHypertrainsWindow::NativeOnKeyDown(const FGeometry &Geometry, const FKeyEvent &Key)
 {
     if (Key.GetKey() == EKeys::Escape)
-        return Close();
+        return Key.IsRepeat() ? FReply::Handled() : Close();
     // What a field left over must not reach the game behind it.
     return IsTyping() ? FReply::Handled() : Super::NativeOnKeyDown(Geometry, Key);
 }

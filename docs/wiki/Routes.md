@@ -22,7 +22,7 @@ To make a route:
 
 Trains join a new route when you save it. After that, **Add** and **Remove** beside a train work straight away, without **Save**. Adding a train also turns on its autopilot, unless someone is driving it.
 
-**Unsaved changes are lost if you close the window.** While **Changes are not saved yet** is showing, press **Save** first, also before **Station menu**.
+**Closing the window with unsaved changes asks first**, and so does **Station menu**. Press **Save** to keep them, or do the same again to drop them.
 
 - **Copy** puts that train on its own copy of the route, which you can then change without touching the others.
 - **Remove** takes a train off the route. It keeps the stops in its own timetable.
