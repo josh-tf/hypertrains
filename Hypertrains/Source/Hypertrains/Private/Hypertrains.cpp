@@ -288,6 +288,14 @@ void InstallHooks()
                              if (HypertrainsPartOf(Self->GetOwner()))
                                  Scope(Self, Dt * PullScale, Out, Type, Most);
                          });
+        // Belts take from a platform's two outputs on several threads at once, and the game looks for an item and removes it without a lock: two
+        // after the last one got it twice, or stopped the game ("Assertion failed: itemClass"). So one at a time, on the game's own platforms too.
+        SUBSCRIBE_METHOD_VIRTUAL(AFGBuildableTrainPlatformCargo::Factory_GrabOutput_Implementation, GetDefault<AFGBuildableTrainPlatformCargo>(),
+                                 [](auto &Scope, AFGBuildableTrainPlatformCargo *Self, UFGFactoryConnectionComponent *Port, FInventoryItem &Item, float &Offset, TSubclassOf<UFGItemDescriptor> Type) {
+                                     static FCriticalSection Locks[64]; // shared by chance between platforms, which only makes one wait
+                                     FScopeLock Locked(&Locks[GetTypeHash(Self) % UE_ARRAY_COUNT(Locks)]);
+                                     Scope(Self, Port, Item, Offset, Type);
+                                 });
         // The port itself flows at most FFluidBox::DEFAULT_FLOW_LIMIT (600 m³ a minute). Ours flow a Hyperpipe Flux's 60,000, in a 100 m³ box
         // to pass that at 30 Hz (Hypermachines' WidenPorts; Hyperpipes' research/feasibility.md).
         SUBSCRIBE_METHOD_VIRTUAL_AFTER(AFGBuildableTrainPlatformCargo::BeginPlay, GetDefault<AFGBuildableTrainPlatformCargo>(), [](AFGBuildableTrainPlatformCargo *Platform) {

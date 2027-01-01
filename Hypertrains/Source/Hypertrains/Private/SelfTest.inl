@@ -29,6 +29,7 @@
 #include "HAL/PlatformProcess.h"
 #include "HypertrainsRailcar.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Async/ParallelFor.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Modules/ModuleManager.h"
 #include "TimerManager.h"
@@ -581,6 +582,40 @@ struct FHypertrainsSelfTest
         Set(PowerKey, FVariant(100.f));
         Check(TEXT("power setting"), FMath::IsNearlyEqual(Half, Full / 2, 1.f) && FMath::IsNearlyEqual(None, .1f, .001f) /* the least the game lets a building draw */ && FMath::IsNearlyEqual(Station->GetProducingPowerConsumption(), Full, .1f), FString::Printf(TEXT("%.0f MW, %.0f at 50%%, %.3f at 0%%"), Full, Half, None));
     }
+    /** Belts on several threads empty one platform: every item comes out once. The game alone hands some out twice, or stops on
+     * "Assertion failed: itemClass" in UFGInventoryComponent::OnItemsRemoved. */
+    static void Race()
+    {
+        for (const int32 Tier : {Van, HypertrainsTiers - 1})
+        {
+            auto *Platform = Put<ACargo>(ClassOf(EHypertrainsKind::Platform, Tier), FTransform(FVector(0, -280000, Sky)));
+            UFGFactoryConnectionComponent *Port = Platform ? Platform->FindComponentByClass<UFGFactoryConnectionComponent>() : nullptr;
+            const FString Name = FString(Tier == Van ? TEXT("vanilla") : TierRows[Tier].Suffix) + TEXT(" platform emptied by 4 belts at once");
+            if (!Port)
+            {
+                Check(Name, false, TEXT("no platform"));
+                continue;
+            }
+            constexpr int32 Rounds = 2000, Each = 50;
+            std::atomic<int32> Taken = 0;
+            int32 Stocked = 0;
+            for (int32 Round = 0; Round < Rounds; ++Round)
+            {
+                Stocked += Platform->GetInventory()->AddStack(FInventoryStack(Each, Plate), true);
+                ParallelFor(
+                    4,
+                    [&](int32) {
+                        FInventoryItem Item;
+                        float Offset = 0.f;
+                        while (Platform->Factory_GrabOutput_Implementation(Port, Item, Offset, nullptr))
+                            ++Taken;
+                    },
+                    EParallelForFlags::Unbalanced);
+            }
+            Check(Name, Stocked == Rounds * Each && Taken == Stocked && Platform->GetInventory()->IsEmpty(), FString::Printf(TEXT("%d of %d plates"), Taken.load(), Stocked));
+            Platform->Destroy();
+        }
+    }
     static void Ghosts(bool bOn)
     {
         UWorld *World = Store->GetWorld();
@@ -637,6 +672,7 @@ struct FHypertrainsSelfTest
                 Send(*Rigs[Tier], RouteFor(*Rigs[Tier]));
             }
             Settings();
+            Race();
             Go();
             RideRailcar();
             Others(false);
