@@ -25,7 +25,7 @@ The parts sit beside the game's own in the build menu, under **Hyper Train Stati
 
 ## Get the mod
 
-Download it from [GitHub releases](https://github.com/josh-tf/hypertrains/releases). This wiki describes version 0.2.0, which is a beta: keep a backup of your saves.
+Download it from [GitHub releases](https://github.com/josh-tf/hypertrains/releases). This wiki describes version 0.3.0, which is a beta: keep a backup of your saves.
 
 You need Satisfactory 1.2.6 (CL520140) and SML 3.12.1. There are files for the Windows game and for Windows and Linux dedicated servers. Host and players need the same version of the mod.
 
