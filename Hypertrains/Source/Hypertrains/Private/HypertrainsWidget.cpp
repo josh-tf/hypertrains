@@ -80,7 +80,7 @@ TSharedRef<SWidget> Labelled(const FText &Label, const TSharedRef<SWidget> &Body
 }
 TSharedRef<SWidget> List(TSharedPtr<SVerticalBox> &Into, float Height)
 {
-    return SNew(SBox).HeightOverride(Height)[SNew(SScrollBox) + SScrollBox::Slot()[SAssignNew(Into, SVerticalBox)]];
+    return SNew(SBox).HeightOverride(Height)[SNew(SScrollBox).ScrollWhenFocusChanges(EScrollWhenFocusChanges::InstantScroll) + SScrollBox::Slot()[SAssignNew(Into, SVerticalBox)]];
 }
 /** A cell of the trains list. */
 TSharedRef<SWidget> Cell(const TSharedRef<SWidget> &Body, float Width) { return SNew(SBox).WidthOverride(Width).VAlign(VAlign_Center).Padding(FMargin(0, 0, 10, 0))[Body]; }
@@ -146,7 +146,7 @@ TSharedRef<SWidget> UHypertrainsWindow::RebuildWidget()
     const auto TitleBar = Surface(SNew(SHorizontalBox) + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center).Padding(16, 0)[Line(Title, 18)] +
                                       SHorizontalBox::Slot().AutoWidth()[TabButton(false, NSLOCTEXT("Hypertrains", "UiRoutes", "Routes"))] +
                                       SHorizontalBox::Slot().AutoWidth().Padding(6, 0)[TabButton(true, NSLOCTEXT("Hypertrains", "UiTrains", "Trains"))] +
-                                      SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(54).HeightOverride(42)[Action(FText::FromString(TEXT("×")), [this] { return Close(); })]],
+                                      SHorizontalBox::Slot().AutoWidth()[SNew(SBox).ToolTipText(NSLOCTEXT("Hypertrains", "UiClose", "Close")).WidthOverride(54).HeightOverride(42)[Action(FText::FromString(TEXT("×")), [this] { return Close(); })]],
                                   FSlateColor(Hex(TEXT("3E3E3E"))), FMargin(0));
     const auto Footer = Surface(
         SNew(SHorizontalBox) +
@@ -348,15 +348,15 @@ void UHypertrainsWindow::FillStops()
             [SNew(SHorizontalBox) +
              SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[Line(FText::Format(NSLOCTEXT("Hypertrains", "UiStop", "{0}. {1}"), FText::AsNumber(Index + 1), NameOf(Edited.Stops[Index].Station)), 14)] +
              SHorizontalBox::Slot().AutoWidth().Padding(6, 0)[SNew(SBox).WidthOverride(110)[Keep]] +
-             SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)[Action(FText::FromString(TEXT("▲")), [Move] { return Move(-1); })] +
-             SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)[Action(FText::FromString(TEXT("▼")), [Move] { return Move(1); })] +
+             SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)[Action(FText::FromString(TEXT("▲")), [Move] { return Move(-1); }, nullptr, NSLOCTEXT("Hypertrains", "UiUp", "Up"))] +
+             SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)[Action(FText::FromString(TEXT("▼")), [Move] { return Move(1); }, nullptr, NSLOCTEXT("Hypertrains", "UiDown", "Down"))] +
              SHorizontalBox::Slot().AutoWidth()[Action(FText::FromString(TEXT("×")), [this, Index] {
                  if (Edited.Stops.IsValidIndex(Index))
                      Edited.Stops.RemoveAt(Index);
                  bDirty = true;
                  FillStops();
                  return FReply::Handled();
-             })]];
+             }, nullptr, NSLOCTEXT("Hypertrains", "UiRemove", "Remove"))]];
     }
     if (Edited.Stops.IsEmpty())
         StopList->AddSlot().AutoHeight()[Text(NSLOCTEXT("Hypertrains", "UiNoStops", "None yet. Add stations from the list on the right."), 13, TextMuted)];
@@ -485,6 +485,7 @@ void UHypertrainsWindow::FillTrains()
 void UHypertrainsWindow::NativeConstruct()
 {
     Super::NativeConstruct();
+    SetAllNavigationRules(EUINavigationRule::Wrap, NAME_None); // Tab stays in the window
     // Focus on the window, not a field, so the Use key closes it straight away.
     SetKeyboardFocus();
 }
@@ -573,6 +574,8 @@ FReply UHypertrainsWindow::NativeOnPreviewKeyDown(const FGeometry &Geometry, con
     // Not while typing, where it's a letter, and not on repeat, so holding the press that opened the window doesn't shut it.
     if (!Key.IsRepeat() && !IsTyping() && UFGInputLibrary::GetAbbreviatedKeyName(Pressed).EqualTo(UseKey(GetOwningPlayer())))
         return Close();
+    if (Pressed == EKeys::Tab) // the game leaves it out of its menus too
+        return FReply::Handled().SetNavigation(Key.IsShiftDown() ? EUINavigation::Previous : EUINavigation::Next, ENavigationGenesis::Keyboard);
     return Super::NativeOnPreviewKeyDown(Geometry, Key);
 }
 

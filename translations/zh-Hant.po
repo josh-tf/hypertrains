@@ -326,6 +326,11 @@ msgid "Changes are not saved yet"
 msgstr "變更尚未儲存"
 
 #: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiDown"
+msgid "Down"
+msgstr "下移"
+
+#: HypertrainsWidget.cpp
 msgctxt "Hypertrains,UiDrop"
 msgid "This route has changes that are not saved. Click again to drop them."
 msgstr "此路線有未儲存的變更。再按一次即可捨棄。"
@@ -499,6 +504,11 @@ msgstr "未命名車站"
 msgctxt "Hypertrains,UiUnnamedTrain"
 msgid "Unnamed train"
 msgstr "未命名列車"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiUp"
+msgid "Up"
+msgstr "上移"
 
 #: HypertrainsWidget.cpp
 msgctxt "Hypertrains,UiWait"

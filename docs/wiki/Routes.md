@@ -24,6 +24,8 @@ Trains join a new route when you save it. After that, **Add** and **Remove** bes
 
 **Closing the window with unsaved changes asks first**, and so does **Station menu**. Press **Save** to keep them, or do the same again to drop them.
 
+Tab moves between the buttons and fields, and Enter or Space presses the button with the white outline.
+
 - **Copy** puts that train on its own copy of the route, which you can then change without touching the others.
 - **Remove** takes a train off the route. It keeps the stops in its own timetable.
 - **Delete this route** asks you to click again. Its trains also keep the stops they had.

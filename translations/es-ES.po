@@ -326,6 +326,11 @@ msgid "Changes are not saved yet"
 msgstr "Hay cambios sin guardar"
 
 #: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiDown"
+msgid "Down"
+msgstr "Bajar"
+
+#: HypertrainsWidget.cpp
 msgctxt "Hypertrains,UiDrop"
 msgid "This route has changes that are not saved. Click again to drop them."
 msgstr "Esta ruta tiene cambios sin guardar. Haz clic otra vez para descartarlos."
@@ -499,6 +504,11 @@ msgstr "Estación sin nombre"
 msgctxt "Hypertrains,UiUnnamedTrain"
 msgid "Unnamed train"
 msgstr "Tren sin nombre"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiUp"
+msgid "Up"
+msgstr "Subir"
 
 #: HypertrainsWidget.cpp
 msgctxt "Hypertrains,UiWait"
