@@ -36,8 +36,9 @@ Tab moves between the buttons and fields, and Enter or Space presses the button 
 | --- | --- | --- |
 | Items to keep, beside each stop | Skips the stop while it has this many | **No limit**: never skipped for its stock |
 | **NEXT STOP** | **In turn** goes down the list. **Lowest stock** goes where cargo is needed most | |
-| **WAIT FOR A LOAD OF (%)** | Holds a train at a loading stop until it is this full | **Any**: loads once and goes |
-| **BUT NO LONGER THAN (S)** | The longest wait for that load, in seconds, up to 3600 | **No limit** |
+| **LEAVE A LOADING STOP** | **After loading once** takes what is there and goes. **When full** waits as long as it takes. **When full, or after a time** goes at whichever comes first | |
+| **FULL MEANS (%)** | How full the train has to be | 100 for **When full**. **Any** with a time: loads once and goes |
+| **LONGEST WAIT (S)** | The longest wait, in seconds, up to 3600 | 120 |
 
 ### Items to keep
 
@@ -57,7 +58,7 @@ A train with cargo goes to the stop that is furthest below its target. A stop wi
 
 ### Waiting for a load
 
-The percentage is of the whole train, all freight cars together. A platform can only fill the freight car in front of it, so a train with a freight car that never gets anything can't reach 100%. Set a time limit to be safe.
+The percentage is of the whole train, all freight cars together. A platform can only fill the freight car in front of it, so a train with a freight car that never gets anything can't reach 100%, and **When full** would hold it for good. Choose **When full, or after a time** to be safe.
 
 **A waiting train blocks the track behind it,** as any docked train does. Give a busy station a siding.
 
@@ -65,7 +66,7 @@ The percentage is of the whole train, all freight cars together. A platform can 
 
 **Station menu** opens the game's own station window. Item filters and docking rules that you set there, in a train's timetable, count for every train on its route. Stops you add, move or remove in that timetable change the route too.
 
-**BUT NO LONGER THAN (S)** also ends a wait that comes from the game's own rules, such as waiting to be fully loaded.
+**LONGEST WAIT (S)** also ends a wait that comes from the game's own rules, such as waiting to be fully loaded.
 
 ## Example: keep three factories stocked
 
@@ -75,7 +76,7 @@ Iron Hub makes iron plates. Three factories use them at different speeds, and tw
 2. Make a route with **Iron Hub**, **Motor Plant**, **Frame Factory** and **North Outpost**.
 3. Set the items to keep: **9600**, **4800** and **2400**. Leave Iron Hub empty.
 4. Choose **Lowest stock**.
-5. Wait for a load of **80**%, but no longer than **120** seconds.
+5. Choose **When full, or after a time**, with **80**% and **120** seconds.
 6. Add both trains and press **Save**.
 
 Each train fills up at Iron Hub and goes to the factory that is shortest of plates. With plates left over it goes on to the next one, and once empty it goes back for more. When all three have enough, the trains wait where they are until one runs low. If a factory uses more later, raise its number.
@@ -88,7 +89,7 @@ Two trains bring coal from Coal Ridge to Steel Works, and should never leave hal
 
 1. Make a route with **Coal Ridge** and **Steel Works**.
 2. Leave both stops at **No limit** and choose **In turn**.
-3. Wait for a load of **100**%, with **No limit** on the time.
+3. Choose **When full**, with **100**%.
 4. Add both trains and press **Save**.
 
 The second train queues while the first one loads, so leave room for it off your main line.

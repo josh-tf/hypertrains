@@ -336,6 +336,11 @@ msgid "This route has changes that are not saved. Click again to drop them."
 msgstr "У цьому маршруті є незбережені зміни. Натисніть ще раз, щоб відкинути їх."
 
 #: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiFull"
+msgid "FULL MEANS (%)"
+msgstr "ПОВНИЙ ПРИ (%)"
+
+#: HypertrainsWidget.cpp
 msgctxt "Hypertrains,UiHeadLoad"
 msgid "LOAD"
 msgstr "ВАНТАЖ"
@@ -376,14 +381,54 @@ msgid "{0} or Esc closes this window"
 msgstr "{0} або Esc закриває це вікно"
 
 #: HypertrainsWidget.cpp
-msgctxt "Hypertrains,UiLoad"
-msgid "WAIT FOR A LOAD OF (%)"
-msgstr "ЧЕКАТИ ЗАВАНТАЖЕННЯ (%)"
+msgctxt "Hypertrains,UiLeave"
+msgid "LEAVE A LOADING STOP"
+msgstr "ВІДПРАВЛЕННЯ ІЗ ЗУПИНКИ ЗАВАНТАЖЕННЯ"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveAnyHint"
+msgid "Loads what is there, then leaves. A docking rule of the game can hold it for {0} seconds at most."
+msgstr "Завантажує те, що є, і вирушає. Правило стоянки гри може затримати його щонайбільше на {0} с."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveFull"
+msgid "When full"
+msgstr "Коли повний"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveFullHint"
+msgid "Waits until the train is {0}% full, however long that takes."
+msgstr "Чекає, доки потяг не заповниться на {0}%, скільки б це не тривало."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveOnce"
+msgid "After loading once"
+msgstr "Після одного завантаження"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveOnceHint"
+msgid "Loads what is there, then leaves."
+msgstr "Завантажує те, що є, і вирушає."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveTime"
+msgid "When full, or after a time"
+msgstr "Коли повний або за часом"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveTimeHint"
+msgid "Leaves once the train is {0}% full, or after {1} seconds, whichever comes first."
+msgstr "Вирушає, коли потяг заповнений на {0}% або через {1} с, залежно від того, що настане раніше."
 
 #: HypertrainsWidget.cpp
 msgctxt "Hypertrains,UiLoadAny"
 msgid "Any"
 msgstr "Будь-яке"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLongest"
+msgid "LONGEST WAIT (S)"
+msgstr "МАКС. ОЧІКУВАННЯ (С)"
 
 #: HypertrainsWidget.cpp
 msgctxt "Hypertrains,UiLowest"
@@ -509,14 +554,4 @@ msgstr "Потяг без назви"
 msgctxt "Hypertrains,UiUp"
 msgid "Up"
 msgstr "Угору"
-
-#: HypertrainsWidget.cpp
-msgctxt "Hypertrains,UiWait"
-msgid "BUT NO LONGER THAN (S)"
-msgstr "АЛЕ НЕ ДОВШЕ (С)"
-
-#: HypertrainsWidget.cpp
-msgctxt "Hypertrains,UiWaitForever"
-msgid "No limit"
-msgstr "Без обмеження"
 

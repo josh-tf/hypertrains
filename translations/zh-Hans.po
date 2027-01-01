@@ -336,6 +336,11 @@ msgid "This route has changes that are not saved. Click again to drop them."
 msgstr "此路线有未保存的更改。再次点击即可放弃。"
 
 #: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiFull"
+msgid "FULL MEANS (%)"
+msgstr "装满标准（%）"
+
+#: HypertrainsWidget.cpp
 msgctxt "Hypertrains,UiHeadLoad"
 msgid "LOAD"
 msgstr "载货"
@@ -376,14 +381,54 @@ msgid "{0} or Esc closes this window"
 msgstr "按 {0} 或 Esc 关闭此窗口"
 
 #: HypertrainsWidget.cpp
-msgctxt "Hypertrains,UiLoad"
-msgid "WAIT FOR A LOAD OF (%)"
-msgstr "等待装载量达到（%）"
+msgctxt "Hypertrains,UiLeave"
+msgid "LEAVE A LOADING STOP"
+msgstr "离开装载站的条件"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveAnyHint"
+msgid "Loads what is there, then leaves. A docking rule of the game can hold it for {0} seconds at most."
+msgstr "装载现有货物后离开。游戏自身的停靠规则最多让它停留 {0} 秒。"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveFull"
+msgid "When full"
+msgstr "装满后"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveFullHint"
+msgid "Waits until the train is {0}% full, however long that takes."
+msgstr "一直等到列车装满 {0}%，无论需要多久。"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveOnce"
+msgid "After loading once"
+msgstr "装载一次后"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveOnceHint"
+msgid "Loads what is there, then leaves."
+msgstr "装载现有货物后离开。"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveTime"
+msgid "When full, or after a time"
+msgstr "装满或超时后"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveTimeHint"
+msgid "Leaves once the train is {0}% full, or after {1} seconds, whichever comes first."
+msgstr "列车装满 {0}% 或等待 {1} 秒后离开，以先到者为准。"
 
 #: HypertrainsWidget.cpp
 msgctxt "Hypertrains,UiLoadAny"
 msgid "Any"
 msgstr "不限"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLongest"
+msgid "LONGEST WAIT (S)"
+msgstr "最长等待（秒）"
 
 #: HypertrainsWidget.cpp
 msgctxt "Hypertrains,UiLowest"
@@ -509,14 +554,4 @@ msgstr "未命名列车"
 msgctxt "Hypertrains,UiUp"
 msgid "Up"
 msgstr "上移"
-
-#: HypertrainsWidget.cpp
-msgctxt "Hypertrains,UiWait"
-msgid "BUT NO LONGER THAN (S)"
-msgstr "但最多等待（秒）"
-
-#: HypertrainsWidget.cpp
-msgctxt "Hypertrains,UiWaitForever"
-msgid "No limit"
-msgstr "无限制"
 

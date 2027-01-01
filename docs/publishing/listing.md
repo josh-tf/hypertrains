@@ -50,8 +50,8 @@ A route is a list of stops that one or more trains share. Trains without a route
 | --- | --- |
 | Items to keep | the stop is skipped once its platforms hold that many, counting what trains are already bringing |
 | Next stop | **In turn** goes down the list. **Lowest stock** goes where it is most needed |
-| Wait for a load of (%) | at a stop that loads, the train waits until it is this full |
-| But no longer than (s) | the longest it waits for that load |
+| Leave a loading stop | **After loading once** takes what is there. **When full** waits as long as it takes. **When full, or after a time** leaves at whichever comes first |
+| Full means (%) | how full the train has to be |
 
 - **A waiting train blocks the track behind it,** as any docked train does. Give a busy station a siding.
 - **Copy** gives a train its own copy of a route to change.

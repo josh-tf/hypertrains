@@ -69,8 +69,11 @@ int32 Typed(const FString &Text, int32 Most)
 }
 FText NumberOrBlank(int32 Value) { return Value > 0 ? FText::FromString(FString::FromInt(Value)) : FText::GetEmpty(); }
 
+/** What "when full" and "or after a time" start at. */
+constexpr int32 UsualLoad = 100, UsualWait = 120;
+
 TSharedRef<SWidget> Caption(const FText &Value) { return Line(Value, 12, TextMuted, true); }
-TSharedRef<SEditableTextBox> Field(const FText &Value, const FText &Hint, int32 Longest, TFunction<void(const FString &)> Changed)
+TSharedRef<SEditableTextBox> Field(const FText &Value, const TAttribute<FText> &Hint, int32 Longest, TFunction<void(const FString &)> Changed)
 {
     return SNew(SEditableTextBox).Style(&InputStyle()).Text(Value).HintText(Hint).MaximumLength(Longest).SelectAllTextWhenFocused(true).ClearKeyboardFocusOnCommit(false).OnTextChanged_Lambda([Changed](const FText &Text) { Changed(Text.ToString()); });
 }
@@ -164,7 +167,7 @@ TSharedRef<SWidget> UHypertrainsWindow::RebuildWidget()
             SHorizontalBox::Slot().AutoWidth()[Action(NSLOCTEXT("Hypertrains", "UiClose", "Close"), [this] { return Close(); })],
         FSlateColor(PanelRaised), FMargin(14, 10));
     const auto Window = SNew(SVerticalBox) + SVerticalBox::Slot().AutoHeight()[TitleBar] +
-                        SVerticalBox::Slot().AutoHeight()[Surface(SNew(SVerticalBox) + SVerticalBox::Slot().AutoHeight()[SAssignNew(Tab, SBox).HeightOverride(640)] + SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)[Footer],
+                        SVerticalBox::Slot().AutoHeight()[Surface(SNew(SVerticalBox) + SVerticalBox::Slot().AutoHeight()[SAssignNew(Tab, SBox).HeightOverride(700)] + SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)[Footer],
                                                                   FSlateColor(Panel), FMargin(8))];
     // Shrunk to fit a small screen or a large interface scale.
     SAssignNew(ContentRoot, SBox)[SNew(SOverlay) + SOverlay::Slot()[Surface(SNullWidget::NullWidget, FSlateColor(FLinearColor(0, 0, 0, .38f)), FMargin(0))] +
@@ -230,12 +233,51 @@ TSharedRef<SWidget> UHypertrainsWindow::RoutesTab()
             },
             [this, Order] { return Edited.Order == Order; });
     };
-    const auto Number = [this](int32 Value, const FText &Hint, int32 FHypertrainsRoute::*Into, int32 Most) {
-        return Field(NumberOrBlank(Value), Hint, 9, [this, Into, Most](const FString &Text) {
-            Edited.*Into = Typed(Text, Most);
-            bDirty = true;
-        });
+    // When a train leaves a stop that loads: once it has loaded, when full, or when full or after a time. The route's two numbers say which.
+    const auto Leaves = [this] { return Edited.LongestWait ? 2 : Edited.MinLoad ? 1 : 0; };
+    const auto LoadField = Field(NumberOrBlank(Edited.MinLoad), TAttribute<FText>::CreateLambda([this] { return Edited.LongestWait ? NSLOCTEXT("Hypertrains", "UiLoadAny", "Any") : FText::AsNumber(UsualLoad); }), 3,
+                                 [this](const FString &Text) {
+                                     Edited.MinLoad = Typed(Text, 100);
+                                     if (!Edited.MinLoad && !Edited.LongestWait)
+                                         Edited.MinLoad = UsualLoad; // left empty, it stays "when full"
+                                     bDirty = true;
+                                 });
+    const auto WaitField = Field(NumberOrBlank(Edited.LongestWait), FText::AsNumber(UsualWait), 4, [this](const FString &Text) {
+        Edited.LongestWait = Typed(Text, FHypertrainsRoute::MaxWait);
+        if (!Edited.LongestWait)
+            Edited.LongestWait = UsualWait;
+        bDirty = true;
+    });
+    const auto LeaveButton = [this, Leaves, LoadField, WaitField](int32 When, const FText &Label) {
+        return Action(
+            Label,
+            [this, Leaves, LoadField, WaitField, When] {
+                if (Leaves() == When)
+                    return FReply::Handled();
+                // The fields keep what was typed while they are hidden.
+                const auto Read = [](const TSharedRef<SEditableTextBox> &From, int32 Usual, int32 Most) {
+                    if (!Typed(From->GetText().ToString(), Most))
+                        From->SetText(NumberOrBlank(Usual));
+                    return Typed(From->GetText().ToString(), Most);
+                };
+                const int32 Load = When > 0 ? Read(LoadField, UsualLoad, 100) : 0, Wait = When > 1 ? Read(WaitField, UsualWait, FHypertrainsRoute::MaxWait) : 0;
+                Edited.MinLoad = Load;
+                Edited.LongestWait = Wait;
+                bDirty = true;
+                return FReply::Handled();
+            },
+            [Leaves, When] { return Leaves() == When; });
     };
+    const auto LoadBox = Labelled(NSLOCTEXT("Hypertrains", "UiFull", "FULL MEANS (%)"), LoadField), WaitBox = Labelled(NSLOCTEXT("Hypertrains", "UiLongest", "LONGEST WAIT (S)"), WaitField);
+    LoadBox->SetVisibility(TAttribute<EVisibility>::CreateLambda([Leaves] { return Leaves() > 0 ? EVisibility::Visible : EVisibility::Hidden; }));
+    WaitBox->SetVisibility(TAttribute<EVisibility>::CreateLambda([Leaves] { return Leaves() > 1 ? EVisibility::Visible : EVisibility::Hidden; }));
+    const auto LeaveHint = TAttribute<FText>::CreateLambda([this] {
+        const FText Load = FText::AsNumber(Edited.MinLoad), Wait = FText::AsNumber(Edited.LongestWait);
+        return Edited.LongestWait && Edited.MinLoad ? FText::Format(NSLOCTEXT("Hypertrains", "UiLeaveTimeHint", "Leaves once the train is {0}% full, or after {1} seconds, whichever comes first."), Load, Wait)
+               : Edited.LongestWait                 ? FText::Format(NSLOCTEXT("Hypertrains", "UiLeaveAnyHint", "Loads what is there, then leaves. A docking rule of the game can hold it for {0} seconds at most."), Wait)
+               : Edited.MinLoad                     ? FText::Format(NSLOCTEXT("Hypertrains", "UiLeaveFullHint", "Waits until the train is {0}% full, however long that takes."), Load)
+                                                    : NSLOCTEXT("Hypertrains", "UiLeaveOnceHint", "Loads what is there, then leaves.");
+    });
     const auto Left = SNew(SVerticalBox) + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)[Caption(NSLOCTEXT("Hypertrains", "UiRoutesCaption", "ROUTES"))] +
                       SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)[Action(NSLOCTEXT("Hypertrains", "UiNewRoute", "New route"), [this] {
                           Open(0);
@@ -270,10 +312,13 @@ TSharedRef<SWidget> UHypertrainsWindow::RoutesTab()
                            SNew(SHorizontalBox) + SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 6, 0)[OrderButton(EHypertrainsOrder::Turns, NSLOCTEXT("Hypertrains", "UiTurns", "In turn"))] +
                                SHorizontalBox::Slot().AutoWidth()[OrderButton(EHypertrainsOrder::LowestStock, NSLOCTEXT("Hypertrains", "UiLowest", "Lowest stock"))])]] +
         SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)
-            [SNew(SHorizontalBox) +
-             SHorizontalBox::Slot().FillWidth(1).Padding(0, 0, 12, 0)[Labelled(NSLOCTEXT("Hypertrains", "UiLoad", "WAIT FOR A LOAD OF (%)"), Number(Edited.MinLoad, NSLOCTEXT("Hypertrains", "UiLoadAny", "Any"), &FHypertrainsRoute::MinLoad, 100))] +
-             SHorizontalBox::Slot().FillWidth(1)
-                 [Labelled(NSLOCTEXT("Hypertrains", "UiWait", "BUT NO LONGER THAN (S)"), Number(Edited.LongestWait, NSLOCTEXT("Hypertrains", "UiWaitForever", "No limit"), &FHypertrainsRoute::LongestWait, FHypertrainsRoute::MaxWait))]] +
+            [Labelled(NSLOCTEXT("Hypertrains", "UiLeave", "LEAVE A LOADING STOP"),
+                      // One row in every language: the labels shrink to fit, so the stops keep their room.
+                      SNew(SHorizontalBox) + SHorizontalBox::Slot().FillContentWidth(0, 1).Padding(0, 0, 6, 0)[LeaveButton(0, NSLOCTEXT("Hypertrains", "UiLeaveOnce", "After loading once"))] +
+                          SHorizontalBox::Slot().FillContentWidth(0, 1).Padding(0, 0, 6, 0)[LeaveButton(1, NSLOCTEXT("Hypertrains", "UiLeaveFull", "When full"))] +
+                          SHorizontalBox::Slot().FillContentWidth(0, 1)[LeaveButton(2, NSLOCTEXT("Hypertrains", "UiLeaveTime", "When full, or after a time"))])] +
+        SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)[SNew(SHorizontalBox) + SHorizontalBox::Slot().FillWidth(1).Padding(0, 0, 12, 0)[LoadBox] + SHorizontalBox::Slot().FillWidth(1)[WaitBox]] +
+        SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)[Text(LeaveHint, 12, TextMuted)] +
         SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
             [Text(NSLOCTEXT("Hypertrains", "UiHint", "A stop is skipped once its unloading platforms hold the items to keep (m³ for fluids), counting what trains are bringing. Docking rules and filters: in the station menu's timetable."), 12, TextMuted)];
     const auto Right = SNew(SVerticalBox) + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)[Caption(NSLOCTEXT("Hypertrains", "UiStations", "STATIONS"))] +

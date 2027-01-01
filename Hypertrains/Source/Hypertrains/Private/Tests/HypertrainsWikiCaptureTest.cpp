@@ -16,9 +16,28 @@
 #include "Misc/Paths.h"
 #include "Slate/WidgetRenderer.h"
 #include "UObject/StrongObjectPtr.h"
+#include "Widgets/Input/SButton.h"
+#include "Widgets/Text/STextBlock.h"
 
 extern UHypertrainsRemoteCallObject *HypertrainsWikiRemote;
 extern AHypertrainsSubsystem *HypertrainsWikiStore;
+
+/** Presses the button with this label. */
+static bool Press(const TSharedRef<SWidget> &In, const FString &Label, TSharedPtr<SWidget> Button = nullptr)
+{
+    if (In->GetTypeAsString().EndsWith(TEXT("Button")))
+        Button = In;
+    if (Button && In->GetTypeAsString() == TEXT("STextBlock") && StaticCastSharedRef<STextBlock>(In)->GetText().ToString() == Label)
+    {
+        StaticCastSharedPtr<SButton>(Button)->SimulateClick();
+        return true;
+    }
+    FChildren *Children = In->GetChildren();
+    for (int32 Index = 0; Index < Children->Num(); ++Index)
+        if (Press(Children->GetChildAt(Index), Label, Button))
+            return true;
+    return false;
+}
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHypertrainsWikiCaptureTest, "Hypertrains.Wiki.Capture", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FHypertrainsWikiCaptureTest::RunTest(const FString &)
@@ -113,6 +132,19 @@ bool FHypertrainsWikiCaptureTest::RunTest(const FString &)
         W.Joining = {2};
         W.bDirty = true;
         W.Show(false);
+    });
+    Shoot(TEXT("ui-route-leave"), Routes, Coal, [&](UHypertrainsWindow &W) {
+        const auto Is = [&](const TCHAR *Label, int32 Load, int32 Wait) {
+            const bool bPressed = Press(W.ContentRoot.ToSharedRef(), Label);
+            TestTrue(FString::Printf(TEXT("%s: %d%%, %d s"), Label, W.Edited.MinLoad, W.Edited.LongestWait), bPressed && W.Edited.MinLoad == Load && W.Edited.LongestWait == Wait);
+        };
+        Is(TEXT("When full"), 100, 0);
+        TestFalse(TEXT("Pressing the chosen button changes nothing"), W.bDirty);
+        Is(TEXT("When full, or after a time"), 100, 120);
+        Is(TEXT("After loading once"), 0, 0);
+        TestTrue(TEXT("A change to save"), W.bDirty);
+        Is(TEXT("When full"), 100, 0);
+        Is(TEXT("After loading once"), 0, 0);
     });
     Shoot(TEXT("ui-route-unsaved"), Routes, Hub, [&](UHypertrainsWindow &W) {
         W.bDirty = true;
