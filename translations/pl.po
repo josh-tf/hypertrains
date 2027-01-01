@@ -336,6 +336,11 @@ msgid "This route has changes that are not saved. Click again to drop them."
 msgstr "Ta trasa ma niezapisane zmiany. Kliknij ponownie, aby je porzucić."
 
 #: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiFull"
+msgid "FULL MEANS (%)"
+msgstr "PEŁNY OZNACZA (%)"
+
+#: HypertrainsWidget.cpp
 msgctxt "Hypertrains,UiHeadLoad"
 msgid "LOAD"
 msgstr "ŁADUNEK"
@@ -376,14 +381,54 @@ msgid "{0} or Esc closes this window"
 msgstr "{0} lub Esc zamyka to okno"
 
 #: HypertrainsWidget.cpp
-msgctxt "Hypertrains,UiLoad"
-msgid "WAIT FOR A LOAD OF (%)"
-msgstr "CZEKAJ NA ŁADUNEK (%)"
+msgctxt "Hypertrains,UiLeave"
+msgid "LEAVE A LOADING STOP"
+msgstr "ODJAZD Z PRZYSTANKU ZAŁADUNKU"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveAnyHint"
+msgid "Loads what is there, then leaves. A docking rule of the game can hold it for {0} seconds at most."
+msgstr "Ładuje to, co jest, i odjeżdża. Reguła postoju z gry może go zatrzymać najwyżej na {0} s."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveFull"
+msgid "When full"
+msgstr "Gdy pełny"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveFullHint"
+msgid "Waits until the train is {0}% full, however long that takes."
+msgstr "Czeka, aż pociąg będzie pełny w {0}%, bez względu na czas."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveOnce"
+msgid "After loading once"
+msgstr "Po jednym załadunku"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveOnceHint"
+msgid "Loads what is there, then leaves."
+msgstr "Ładuje to, co jest, i odjeżdża."
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveTime"
+msgid "When full, or after a time"
+msgstr "Gdy pełny lub po czasie"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLeaveTimeHint"
+msgid "Leaves once the train is {0}% full, or after {1} seconds, whichever comes first."
+msgstr "Odjeżdża, gdy pociąg będzie pełny w {0}% lub po {1} s, zależnie od tego, co nastąpi wcześniej."
 
 #: HypertrainsWidget.cpp
 msgctxt "Hypertrains,UiLoadAny"
 msgid "Any"
 msgstr "Dowolny"
+
+#: HypertrainsWidget.cpp
+msgctxt "Hypertrains,UiLongest"
+msgid "LONGEST WAIT (S)"
+msgstr "NAJDŁUŻSZE CZEKANIE (S)"
 
 #: HypertrainsWidget.cpp
 msgctxt "Hypertrains,UiLowest"
@@ -509,14 +554,4 @@ msgstr "Pociąg bez nazwy"
 msgctxt "Hypertrains,UiUp"
 msgid "Up"
 msgstr "W górę"
-
-#: HypertrainsWidget.cpp
-msgctxt "Hypertrains,UiWait"
-msgid "BUT NO LONGER THAN (S)"
-msgstr "ALE NIE DŁUŻEJ NIŻ (S)"
-
-#: HypertrainsWidget.cpp
-msgctxt "Hypertrains,UiWaitForever"
-msgid "No limit"
-msgstr "Bez limitu"
 
