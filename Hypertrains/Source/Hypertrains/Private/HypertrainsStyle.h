@@ -1,6 +1,7 @@
 #pragma once
 // Slate helpers of the route window: the Hyper mods' colours, font, buttons and fields. Client only.
 #include "Brushes/SlateColorBrush.h"
+#include "Rendering/DrawElements.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Engine/Font.h"
 #include "Styling/CoreStyle.h"
@@ -40,7 +41,28 @@ inline TSharedRef<STextBlock> Text(const TAttribute<FText> &Value, float Size = 
     return SNew(STextBlock).Text(Value).Font(Font(Size, bBold)).ColorAndOpacity(Color).AutoWrapText(true);
 }
 /** Lighter than the panels, and a darker orange that white text reads on. */
-inline const FLinearColor ButtonGrey = Hex(TEXT("414141")), ButtonOrange = Hex(TEXT("AA601A"));
+inline const FLinearColor ButtonGrey = Hex(TEXT("414141")), ButtonOrange = Hex(TEXT("8F5015"));
+/** A button for the keyboard too: the game never draws the focus, and leaves Enter and Space out of its menus. */
+class SHypertrainsButton : public SButton
+{
+  public:
+    virtual FReply OnKeyDown(const FGeometry &Geometry, const FKeyEvent &Key) override
+    {
+        if (Key.GetKey() != EKeys::Enter && Key.GetKey() != EKeys::SpaceBar)
+            return SButton::OnKeyDown(Geometry, Key);
+        return Key.IsRepeat() ? FReply::Handled() : ExecuteOnClick();
+    }
+    virtual int32 OnPaint(const FPaintArgs &Args, const FGeometry &Geometry, const FSlateRect &Culling, FSlateWindowElementList &Out, int32 Layer, const FWidgetStyle &Parent, bool bParentEnabled) const override
+    {
+        Layer = SButton::OnPaint(Args, Geometry, Culling, Out, Layer, Parent, bParentEnabled);
+        // Not after a click.
+        if (HasAnyUserFocus().Get(EFocusCause::Cleared) != EFocusCause::Navigation)
+            return Layer;
+        static const FSlateRoundedBoxBrush Ring(FLinearColor::Transparent, 0.f, FLinearColor::White, 2.f);
+        FSlateDrawElement::MakeBox(Out, ++Layer, Geometry.ToPaintGeometry(), &Ring, ESlateDrawEffect::None, FLinearColor::Transparent);
+        return Layer;
+    }
+};
 /** Shades of the button's own colour, its ButtonColorAndOpacity. */
 inline const FButtonStyle &ButtonStyle()
 {
@@ -63,7 +85,7 @@ inline const FEditableTextBoxStyle &InputStyle()
         V.SetFont(Font(17)).SetForegroundColor(TextPrimary).SetFocusedForegroundColor(TextPrimary).SetBackgroundColor(FLinearColor::White).SetPadding(FMargin(12, 7));
         V.SetBackgroundImageNormal(FSlateColorBrush(Well));
         V.SetBackgroundImageHovered(FSlateColorBrush(Hex(TEXT("202020"))));
-        V.SetBackgroundImageFocused(FSlateColorBrush(Hex(TEXT("3A2F22"))));
+        V.SetBackgroundImageFocused(FSlateRoundedBoxBrush(Hex(TEXT("3A2F22")), 0.f, Orange, 2.f));
         V.SetBackgroundImageReadOnly(FSlateColorBrush(Hex(TEXT("242424"))));
         return V;
     }();
@@ -74,16 +96,17 @@ inline TSharedRef<SWidget> Surface(const TSharedRef<SWidget> &Body, const TAttri
     return SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush(TEXT("GenericWhiteBox"))).BorderBackgroundColor(Color).Padding(Padding)[Body];
 }
 /** Orange while Active says so: a primary button, or the chosen one of several. */
-inline TSharedRef<SWidget> Action(const FText &Label, TFunction<FReply()> Callback, TFunction<bool()> Active = nullptr)
+inline TSharedRef<SWidget> Action(const FText &Label, TFunction<FReply()> Callback, TFunction<bool()> Active = nullptr, const FText &Tip = FText::GetEmpty())
 {
-    return SNew(SButton)
+    return SNew(SHypertrainsButton)
         .ButtonStyle(&ButtonStyle())
+        .ToolTipText(Tip)
         .ContentPadding(FMargin(10, 5))
         .ButtonColorAndOpacity_Lambda([Active] { return FSlateColor(Active && Active() ? ButtonOrange : ButtonGrey); })
         .HAlign(HAlign_Center)
         .VAlign(VAlign_Center)
         .OnClicked_Lambda([Callback] { return Callback(); })
             [SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
-                 [SNew(STextBlock).Text(Label).Font(Font(14)).ColorAndOpacity(TextPrimary)]];
+                 [SNew(STextBlock).Text(Label).Font(Font(14)).ColorAndOpacity(FLinearColor::White)]];
 }
 } // namespace HypertrainsUi
